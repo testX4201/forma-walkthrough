@@ -1,0 +1,400 @@
+/* Classroom document typography: Arial where installed, metric-compatible Arimo elsewhere. */
+@font-face{font-family:DocSans;src:local("Arial"),local("ArialMT"),url(../assets/fonts/arimo-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:DocSans;src:local("Arial Bold"),local("Arial-BoldMT"),url(../assets/fonts/arimo-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:DocSans;src:local("Arial Italic"),local("Arial-ItalicMT"),url(../assets/fonts/arimo-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:block}
+
+@property --bt{syntax:"<number>";inherits:false;initial-value:0}
+@property --br{syntax:"<number>";inherits:false;initial-value:0}
+@property --bb{syntax:"<number>";inherits:false;initial-value:0}
+@property --bl{syntax:"<number>";inherits:false;initial-value:0}
+@property --draw{syntax:"<number>";inherits:false;initial-value:0}
+
+:root{--doc:DocSans,Arial,Arimo,"Liberation Sans",Helvetica,sans-serif;--doc-ink:#111;--rule-ink:17 17 17;--doc-accent:#a04e28;--doc-rule:#d9d2c5;--doc-muted:#6b665c}
+
+/* ---------- reading typography for editable document pages ----------
+   Page margins are set by .forma-page (--page-*), so these rules only shape
+   the measure itself: display title, section hierarchy, paragraph rhythm,
+   tables and figures. They also override the permissive defaults injected by
+   the app shell, which are intentionally low-specificity. */
+.art-page.blank-page{font:16.5px/1.65 var(--doc);color:#15181a;font-kerning:normal;text-rendering:optimizeLegibility}
+.art-page.blank-page h1{
+  margin:0 0 24px;padding-bottom:16px;color:#111;
+  font:700 40px/1.06 var(--doc);letter-spacing:-.03em;text-wrap:balance;
+  border-bottom:1px solid var(--doc-rule);
+  background:linear-gradient(var(--doc-accent),var(--doc-accent)) no-repeat 0 100%/52px 3px
+}
+.art-page.blank-page h2{
+  margin:30px 0 14px;padding-top:13px;color:#111;
+  font:700 20px/1.3 var(--doc);letter-spacing:-.012em;
+  border-top:1px solid var(--doc-rule);
+  background:linear-gradient(var(--doc-accent),var(--doc-accent)) no-repeat 0 0/46px 2px;
+  break-after:avoid;page-break-after:avoid
+}
+.art-page.blank-page h3{
+  margin:24px 0 7px;color:#1b1b1b;
+  font:700 15px/1.45 var(--doc);letter-spacing:.005em;
+  break-after:avoid;page-break-after:avoid
+}
+.art-page.blank-page p{margin:0 0 15px;line-height:1.65}
+.art-page.blank-page ul,.art-page.blank-page ol{margin:10px 0 18px;padding-left:26px}
+.art-page.blank-page li{margin:7px 0;padding-left:3px;line-height:1.62}
+.art-page.blank-page li p{margin:4px 0 0}
+.art-page.blank-page li::marker{color:var(--doc-accent);font-weight:700}
+.art-page.blank-page blockquote{
+  margin:20px 0;padding:2px 0 2px 16px;border-left:3px solid var(--doc-accent);color:#333
+}
+.art-page.blank-page blockquote p:last-child{margin-bottom:0}
+.art-page.blank-page figure,.mx-page figure{margin:22px 0 24px;break-inside:avoid;page-break-inside:avoid}
+.art-page.blank-page figcaption,.mx-page figcaption{
+  margin-top:8px;font-size:12px;font-style:italic;color:var(--doc-muted);text-align:center
+}
+
+.art-page.blank-page .katex-display{margin:20px 0 22px;text-align:center;break-inside:avoid;page-break-inside:avoid}
+.art-page.blank-page .katex{font-size:1.04em}
+.art-page.blank-page .katex-display>.katex{white-space:nowrap}
+
+/* HSC archive question figures (rendered TikZ assets). */
+.art-page .hsc-figure{
+  display:flex;flex-direction:column;align-items:center;
+  margin:14px auto 18px;text-align:center;break-inside:avoid;page-break-inside:avoid
+}
+.art-page .hsc-figure img{
+  max-width:90%;max-height:340px;height:auto;width:auto;object-fit:contain;
+  border:1px solid var(--doc-rule,#d8d2c4);border-radius:6px;padding:8px;background:#fff;
+  box-shadow:0 1px 3px rgba(30,25,15,.08)
+}
+.art-page .hsc-figure-inline{display:inline-flex;margin:0 6px;vertical-align:middle}
+.art-page .hsc-figure-inline img{max-width:140px;max-height:110px;padding:3px}
+.art-page .hsc-figure-unavailable{
+  min-height:56px;justify-content:center;
+  border:1px dashed var(--doc-rule,#d8d2c4);border-radius:6px;color:var(--doc-muted,#6b665c);
+  font-size:11px;font-style:italic;padding:10px
+}
+.art-page .hsc-figure-wrap{display:flex;align-items:flex-start;gap:10px;margin:10px 0}
+.art-page .hsc-figure-wrap .hsc-figure{flex:1;margin:0}
+.art-page .hsc-figure-part{font-weight:700;font-size:12px;color:#333;padding-top:6px;white-space:nowrap}
+.art-page .hsc-subpart-marks{font-size:11px;color:#6b665c;font-weight:600}
+/* unlabelled continuation paragraph after a labelled sub-part (a)/(i) */
+.art-page .hsc-para-cont{margin-left:2.6em}
+/* #list/#enum → real lists inside inserted questions */
+.art-page .hsc-para-list{margin:4px 0 10px;padding-left:1.6em}
+.art-page .hsc-para-list li{margin:0 0 3px}
+/* multiple-choice options that are diagrams: two across, letter beside diagram */
+.art-page .hsc-mc-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:0 0 15px;break-inside:avoid;page-break-inside:avoid}
+.art-page .hsc-mc-option{display:flex;align-items:center;gap:8px;min-width:0}
+.art-page .hsc-mc-letter{flex:none}
+.art-page .hsc-mc-body{min-width:0}
+.art-page .hsc-mc-body .hsc-figure-inline{margin:0}
+/* a paragraph holding a figure or a table is a div, which takes the paragraph gap */
+.art-page div.hsc-question-para{margin:0 0 15px}
+/* #table/#grid → prompt tables; grids are borderless layout rows */
+/* .doc-table is named so these outrank the document table rules below. */
+.art-page .doc-table.hsc-para-table{width:auto;max-width:100%;margin:10px 0 14px;font-size:.92em}
+.art-page .doc-table.hsc-para-table td{border:1px solid var(--doc-rule,#d8d2c4);border-bottom:1px solid var(--doc-rule,#d8d2c4);padding:5px 10px}
+.art-page .doc-table.hsc-para-grid td{border:0!important;padding:3px 12px 3px 0}
+.art-page .doc-table.hsc-para-grid tbody tr:nth-child(even)>td{background:transparent}
+.art-page .hsc-guidelines-caption{caption-side:top;text-align:left;font-size:11px;font-style:italic;color:#6b665c;padding:0 0 6px}
+.art-page .hsc-worked-solution p{margin:6px 0}
+
+/* Tables: distinct header, hairline rules, comfortable padding. Wide tables
+   use fixed geometry so they cannot spill past the measure; :has() keeps the
+   simple two- and three-column tables on automatic widths. */
+.art-page .doc-table,.mx-page table{
+  width:100%;max-width:100%;margin:22px 0 24px;border-collapse:collapse;table-layout:auto;
+  font-size:12.5px;line-height:1.4;color:#1c1c1c;box-sizing:border-box
+}
+.art-page .doc-table th,.art-page .doc-table td,.mx-page th,.mx-page td{
+  padding:8px 10px;border:0;border-bottom:1px solid var(--doc-rule);
+  text-align:left;vertical-align:top;box-sizing:border-box;overflow-wrap:break-word
+}
+.art-page .doc-table thead th,.mx-page thead th{
+  padding:7px 10px;background:#f4f1ea;color:#221f1a;font-weight:700;font-size:10px;
+  letter-spacing:.05em;text-transform:uppercase;
+  border-top:1.5px solid #26221c;border-bottom:1px solid #b9b1a2
+}
+.art-page .doc-table tbody tr:nth-child(even)>td,.mx-page tbody tr:nth-child(even)>td{background:#faf8f3}
+.art-page .doc-table caption,.mx-page caption{
+  caption-side:top;padding-bottom:8px;text-align:left;color:var(--doc-muted);
+  font:600 10.5px/1.4 var(--doc);letter-spacing:.1em;text-transform:uppercase
+}
+.art-page .doc-table:has(thead th:nth-child(5)),.mx-page table:has(thead th:nth-child(5)){table-layout:fixed}
+.art-page .doc-table:has(thead th:nth-child(5)) th:first-child,.mx-page table:has(thead th:nth-child(5)) th:first-child{width:15%}
+.art-page .doc-table:has(thead th:nth-child(5)) th:last-child,.mx-page table:has(thead th:nth-child(5)) th:last-child{width:17%}
+.art-page .doc-table:has(thead th:nth-child(6)) th:first-child,.mx-page table:has(thead th:nth-child(6)) th:first-child{width:18%}
+.art-page .doc-table:has(thead th:nth-child(6)) th:last-child,.mx-page table:has(thead th:nth-child(6)) th:last-child{width:17%}
+.art-page .doc-table:has(thead th:nth-child(7)) th:first-child,.mx-page table:has(thead th:nth-child(7)) th:first-child{width:17%}
+.art-page .doc-table:has(thead th:nth-child(7)) th:last-child,.mx-page table:has(thead th:nth-child(7)) th:last-child{width:10%}
+.art-page .doc-table:has(thead th:nth-child(7)),.mx-page table:has(thead th:nth-child(7)){font-size:11.5px;line-height:1.38}
+.art-page .doc-table:has(thead th:nth-child(7)) th,.art-page .doc-table:has(thead th:nth-child(7)) td,.mx-page table:has(thead th:nth-child(7)) th,.mx-page table:has(thead th:nth-child(7)) td{padding:7px 7px}
+/* Seven columns must not drop headers below 11px or split words mid-word:
+ * keep the label on one word-break boundary (wrap at spaces only) and let the
+ * smaller tracking recover the width instead of shrinking the type further. */
+.art-page .doc-table:has(thead th:nth-child(7)) thead th,.mx-page table:has(thead th:nth-child(7)) thead th{font-size:11px;letter-spacing:.01em;overflow-wrap:normal;hyphens:none}
+.art-page .doc-table thead,.mx-page thead{display:table-header-group}
+.art-page .doc-table tr,.mx-page tr{break-inside:avoid;page-break-inside:avoid}
+
+/* Imported classroom packets use a compact, photocopy-friendly page. */
+.art-page.blank-page.pdf-handout{font-size:15px;line-height:1.48}
+.art-page.blank-page.pdf-handout h1{font-size:31px;line-height:1.13;letter-spacing:-.025em;text-wrap:wrap;margin-bottom:17px;padding-bottom:10px;border-color:#303030;background:none}
+.art-page.blank-page.pdf-handout h2{font-size:17px;line-height:1.3;margin:17px 0 6px;padding-top:0;border:0;background:none}
+.art-page.blank-page.pdf-handout p{margin-bottom:8px;line-height:1.48;overflow-wrap:anywhere}
+.art-page.blank-page.pdf-handout .pdf-list-item{padding-inline-start:1.35em;text-indent:-1.35em;margin-bottom:5px}
+.art-page.blank-page.pdf-handout .writing-line{margin-bottom:9px;line-height:1.45}
+.art-page.blank-page.pdf-handout figure{margin:10px 0 14px}
+.art-page.pdf-handout .doc-table{table-layout:fixed;margin:12px 0 16px;font-size:12.5px;line-height:1.36}
+.art-page.pdf-handout .doc-table th,.art-page.pdf-handout .doc-table td{width:auto;border:1px solid #4a4a4a;padding:6px 8px}
+.art-page.pdf-handout .doc-table thead th{background:#fff;color:#111;text-transform:none;letter-spacing:0;font-size:inherit}
+.art-page.pdf-handout .doc-table tbody tr:nth-child(even)>td{background:#fff}
+
+/* Document page furniture. */
+.art-page .doc-header{
+  margin:0 0 28px;padding-bottom:7px;border-bottom:1px solid var(--doc-rule);
+  font:600 10.5px/1.4 var(--doc);letter-spacing:.1em;text-transform:uppercase;color:var(--doc-muted)
+}
+.art-page .doc-footer{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding-top:8px;border-top:1px solid var(--doc-rule);
+  font:600 10px/1.4 var(--doc);letter-spacing:.08em;text-transform:uppercase;color:var(--doc-muted)
+}
+.doc-page-num{font-variant-numeric:tabular-nums}
+
+/* Shared rule drawing: inset shadows so borders never change layout. */
+.tpl .fr,.atom.fr{box-shadow:inset 0 1px 0 0 rgb(var(--rule-ink)/var(--bt)),inset -1px 0 0 0 rgb(var(--rule-ink)/var(--br)),inset 0 -1px 0 0 rgb(var(--rule-ink)/var(--bb)),inset 1px 0 0 0 rgb(var(--rule-ink)/var(--bl))}
+
+.gap{display:inline-block;width:var(--gap,96px);height:1em;border-bottom:1px solid rgb(var(--rule-ink)/var(--gapa,.55));vertical-align:-.22em;margin:0 .12em}
+.tpl u,.atom u,.hd-flow u{display:inline-block;width:190px;height:1em;border-bottom:1px solid #111;vertical-align:-.2em;margin:0 14px 0 4px;text-decoration:none}
+.tpl u.s,.atom u.s,.hd-flow u.s{width:84px}
+
+/* ---------- measurement templates ---------- */
+.measure-host{position:absolute;left:-30000px;top:0;visibility:hidden;pointer-events:none;contain:layout style}
+.tpl{position:relative;width:794px;height:1123px;box-sizing:border-box;font-family:var(--doc);color:var(--doc-ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+.tpl *{box-sizing:border-box;margin:0;padding:0}
+.tpl [data-a]:not(.fr){display:block}
+.tpl b{font-weight:700}
+.tpl .gone{opacity:0}
+
+/* Rough: a Word paste. Arial 11pt, bold heading, one long two-column table. */
+.tpl.r{padding:96px 84px;font-size:14.6px;line-height:1.24;--add:0;--gap:66px;--gapa:1}
+.tpl.r .add{display:none}
+.tpl.r h1{font-size:21.3px;line-height:1.3;font-weight:700;margin-bottom:12px}
+.tpl.r .d-hdr{position:absolute;left:84px;right:84px;top:44px;height:22px;display:flex;justify-content:space-between;font-size:10px;line-height:1.4}
+.tpl.r .d-name{position:absolute;left:84px;top:70px;font-size:11px;line-height:1.4}
+.tpl.r .tbl{display:grid;grid-template-columns:24% 76%;--bt:1;--bl:1}
+.tpl.r .c{position:relative;padding:3px 6px 5px;--br:1;--bb:1}
+.tpl.r .th{font-weight:700}
+.tpl.r .th .num{position:absolute;left:0;top:0;bottom:0;width:0}
+.tpl.r .c p+p{margin-top:1.24em}
+.tpl.r .bank-line{display:block}
+.tpl.r .w,.tpl.r .cm,.tpl.r [data-a=h2],.tpl.r [data-a=hs],.tpl.r [data-a=h3]{display:inline-block}
+.tpl.r .edge{position:absolute;top:0;right:0;bottom:0;width:0}
+.tpl.r .c.q{min-height:56px}
+.tpl.r .ln{position:absolute;left:6px;right:6px;top:30px;height:1px}
+.tpl.r .ck{position:relative}
+.tpl.r .box{position:absolute;left:0;top:4px;width:0;height:12px}
+.tpl.r .d-ftl{position:absolute;left:84px;bottom:44px;font-size:10px}
+.tpl.r .d-pg{position:absolute;right:84px;bottom:44px;font-size:13px;line-height:1.3;text-align:right}
+
+/* Structured handout: sA (tasks) → sB (word bank) → sC (columns) → sD (room to write) → sF (final). */
+.tpl.f{padding:44px 56px 40px;font-size:12px;line-height:1.5;--add:1;--gap:104px;--gapa:.5}
+.tpl.f .d-hdr{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;line-height:1.4;color:#3a3a3a;padding-bottom:8px;--bb:.35}
+.tpl.f .d-hdr b{font-size:10.5px;color:#111}
+.tpl.f .d-name{margin-top:14px;font-size:11px;line-height:1.4}
+.tpl.f h1{font-size:22px;line-height:1.25;margin:20px 0 2px;font-weight:700}
+.tpl.f .task{display:grid;grid-template-columns:34px 1fr;margin-top:16px;font-size:11.5px;line-height:1.45;--bt:1;--br:1;--bb:1;--bl:1;position:relative}
+.tpl.f .task .num{display:flex;align-items:center;justify-content:center;font-weight:700;--br:1}
+.tpl.f .task .ins{padding:8px 10px}
+.tpl.f .corner-t{position:absolute;left:0;top:0;width:34px;font-size:10px}
+.tpl.f .cloze{margin-top:8px;font-size:12px;line-height:2.15}
+.tpl.f .cloze p+p{margin-top:6px}
+.tpl.f .bank{position:relative;margin-top:12px}
+.tpl.f .corner{position:absolute;left:0;top:0;width:0;height:0}
+.tpl.f.sA .bank{font-size:12px;line-height:1.6}
+.tpl.f.sA .bank .w,.tpl.f.sA .bank .cm,.tpl.f.sA .bank .bank-label{display:inline-block}
+.tpl.f.sA .bank .bank-label{font-weight:700;margin-right:2px}
+.tpl.f:not(.sA) .bank{display:grid;grid-template-columns:repeat(3,1fr);font-size:11.5px;line-height:1.4;--bt:1;--bl:1}
+.tpl.f:not(.sA) .bank .w{text-align:center;padding:7px 6px;--br:1;--bb:1}
+.tpl.f:not(.sA) .bank .cm,.tpl.f:not(.sA) .bank .bank-label{position:absolute;left:0;top:0;opacity:0}
+.tpl.f .rtab{display:grid;grid-template-columns:33.333% 33.334% 33.333%;margin-top:12px;font-size:11px;line-height:1.42;--bt:1;--bl:1}
+.tpl.f.sC .rtab,.tpl.f.sD .rtab,.tpl.f.sF .rtab{grid-template-columns:30% 45% 25%}
+.tpl.f .cell{position:relative;padding:7px 8px;--br:1;--bb:1}
+.tpl.f .cell.hd{font-weight:700;padding:6px 8px}
+.tpl.f .corner-r{position:absolute;right:6px;top:6px}
+.tpl.f .ln{position:absolute;left:8px;right:8px;height:1px}
+.tpl.f .ln:nth-child(1){top:38px}.tpl.f .ln:nth-child(2){top:64px}.tpl.f .ln:nth-child(3){top:90px}
+.tpl.f.sD .cell.resp,.tpl.f.sF .cell.resp{min-height:108px}
+.tpl.f.sD .ln,.tpl.f.sF .ln{--draw:1}
+.tpl.f .checks{margin-top:10px;font-size:11.5px;line-height:1.45}
+.tpl.f .ck{display:flex;align-items:center;gap:10px;margin-top:6px}
+.tpl.f .box{flex:none;width:12px;height:12px;--bt:1;--br:1;--bb:1;--bl:1}
+.tpl.f .d-foot{position:absolute;left:56px;right:56px;bottom:30px;display:flex;justify-content:space-between;align-items:baseline;font-size:9.5px;line-height:1.3;color:#444}
+.tpl.f:not(.sF) [data-a=ftl]{opacity:0}
+.tpl.f:not(.sF) .d-foot .add{display:none}
+.tpl.f:not(.sF) [data-a=pg]{--add:0;font-size:13px;color:#111}
+
+/* ---------- live atoms ---------- */
+.live{position:absolute;inset:0;font-family:var(--doc);color:var(--doc-ink);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.atom{position:absolute;left:0;top:0;box-sizing:border-box;margin:0;transform-origin:0 0;overflow-wrap:normal;font-family:var(--doc);color:var(--doc-ink);-webkit-font-smoothing:antialiased}
+.atom b{font-weight:700}
+.atom.center{display:flex;align-items:center;justify-content:center}
+.atom p{margin:0}
+.atom.ln{height:1px!important;box-shadow:inset 0 -1px 0 0 #8d8d8d;clip-path:inset(0 calc((1 - var(--draw)) * 100%) 0 0)}
+.atom .sel{background:linear-gradient(var(--hl-ink,#f7d34a),var(--hl-ink,#f7d34a)) no-repeat 0 0/calc(var(--hl,0) * 100%) 100%;padding:.06em 0;box-decoration-break:slice;-webkit-box-decoration-break:slice}
+
+/* ---------- static finished handout (print page, try-an-edit, teaching pack) ---------- */
+.hd-flow{position:relative;width:794px;height:1123px;box-sizing:border-box;padding:44px 56px 40px;background:#fff;color:#111;font:12px/1.5 var(--doc);-webkit-font-smoothing:antialiased;overflow:hidden}
+.hd-flow *{box-sizing:border-box;margin:0;padding:0}
+.hd-flow .d-hdr{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;line-height:1.4;color:#3a3a3a;padding-bottom:8px;border-bottom:1px solid #c4c4c4}
+.hd-flow .d-hdr b{font-size:10.5px;color:#111}
+.hd-flow .d-name{margin-top:14px;font-size:11px;line-height:1.4}
+.hd-flow h1{font-size:22px;line-height:1.25;margin:20px 0 2px;font-weight:700}
+.hd-flow .task{display:grid;grid-template-columns:34px 1fr;margin-top:16px;font-size:11.5px;line-height:1.45;border:1px solid #111}
+.hd-flow .task .num{display:flex;align-items:center;justify-content:center;font-weight:700;border-right:1px solid #111}
+.hd-flow .task .ins{padding:7px 10px}
+.hd-flow .cloze{margin-top:8px;font-size:12px;line-height:2.15}
+.hd-flow .cloze p+p{margin-top:6px}
+.hd-flow .gap{--gap:104px}
+.hd-flow .gap.hint{position:relative;width:104px;border-bottom-color:#7a7a7a}
+.hd-flow .gap.hint b{position:absolute;left:2px;bottom:-1px;font-size:11px;font-weight:700;line-height:1;color:#111}
+.hd-flow .bank{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;font-size:11.5px;line-height:1.4;border-top:1px solid #111;border-left:1px solid #111}
+.hd-flow .bank .w{text-align:center;padding:7px 6px;border-right:1px solid #111;border-bottom:1px solid #111}
+.hd-flow .rtab{display:grid;grid-template-columns:30% 45% 25%;margin-top:12px;font-size:11px;line-height:1.42;border-top:1px solid #111;border-left:1px solid #111}
+.hd-flow .cell{position:relative;padding:7px 8px;border-right:1px solid #111;border-bottom:1px solid #111}
+.hd-flow .cell.hd{font-weight:700;padding:6px 8px}
+.hd-flow .cell.resp{min-height:108px}
+.hd-flow .ln{position:absolute;left:8px;right:8px;height:1px;background:#8d8d8d}
+.hd-flow .resp .ln:nth-of-type(1){top:38px}.hd-flow .resp .ln:nth-of-type(2){top:64px}.hd-flow .resp .ln:nth-of-type(3){top:90px}
+.hd-flow .starter{position:absolute;left:8px;right:8px;top:21px;font-size:10.5px;line-height:1.3;color:#5a5a5a;font-style:italic}
+.hd-flow .checks{margin-top:10px;font-size:11.5px;line-height:1.45}
+.hd-flow .ck{display:flex;align-items:center;gap:10px;margin-top:6px}
+.hd-flow .box{flex:none;width:12px;height:12px;border:1px solid #111}
+.hd-flow .scale{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-size:10px;color:#333}
+.hd-flow .scale i{width:11px;height:11px;border:1px solid #111;margin-left:9px}
+.hd-flow .d-foot{position:absolute;left:56px;right:56px;bottom:30px;display:flex;justify-content:space-between;font-size:9.5px;line-height:1.3;color:#444}
+/* Supported version: larger type, fewer gaps, first letters and sentence starters. */
+.hd-flow.is-supported{font-size:13px}
+.hd-flow.is-supported .cloze{font-size:13.5px;line-height:2.3}
+.hd-flow.is-supported .task{font-size:12.5px}
+.hd-flow.is-supported .bank{grid-template-columns:repeat(4,1fr);font-size:13px}
+.hd-flow.is-supported .rtab{font-size:12px}
+.hd-flow.is-supported .cell.resp{min-height:124px}
+.hd-flow.is-supported .resp .ln:nth-of-type(1){top:48px}.hd-flow.is-supported .resp .ln:nth-of-type(2){top:74px}.hd-flow.is-supported .resp .ln:nth-of-type(3){top:100px}
+.hd-flow.is-supported .starter{font-size:11.5px}
+
+/* ---------- accessibility: focus inside the editable document ----------
+   The frame used to suppress these outlines (body{outline:none} and the
+   paginator's .forma-page-content{outline:0}); keyboard users then had no
+   indication when focus entered the document. */
+html body:focus-visible{
+  outline:3px solid #0071e3!important;
+  outline-offset:-3px!important;
+}
+/* The paginated page is an opaque child of BODY, so paint the frame's ring
+   around the first page as well: that is what the keyboard user actually sees. */
+html body:focus-visible .forma-page:first-of-type{
+  outline:3px solid #0071e3!important;
+  outline-offset:-3px!important;
+}
+.forma-page-content:focus-visible{
+  outline:2px solid #0071e3!important;
+  outline-offset:-2px!important;
+}
+
+/* KaTeX stretchy svgs (radical signs, wide accents): inside the srcdoc iframe
+ * `height:inherit` resolves to ~0 and the surd vanishes. The svg's containing
+ * block is .stretchy itself (position:relative, inline height set), so 100%
+ * resolves to the same value inherit was meant to produce. */
+.katex :is(.stretchy,.hide-tail,.sqrt__pad,.halfarrow-left,.halfarrow-right) > svg{height:100%}
+
+/* §5.8 selection: accent wash that keeps the ink colour — readable in both themes. */
+::selection{background:#c6ddfa;color:#142a47}
+
+/* §4 AI-edit markers — the FLIP pass tags touched blocks; the wash itself
+   runs through WAAPI (ink()/tint()), these keep a soft afterglow as the
+   class fades out. Exporters strip them via transient-content. */
+.fx-ai-in{animation:fx-ai-wash 1.4s ease-out}
+@keyframes fx-ai-wash{0%{box-shadow:inset 0 0 0 999px rgba(74,125,255,.13)}100%{box-shadow:inset 0 0 0 999px transparent}}
+.fx-ai-ghost{position:fixed;overflow:hidden;pointer-events:none;z-index:40}
+@media (prefers-reduced-motion:reduce){.fx-ai-in{animation:none}}
+
+/* Working Scientifically starter. Use the reference's paper typography and rules. */
+@font-face {
+  font-family:"Shadows Into Light Two";
+  src:url("../assets/fonts/shadows-into-light-two.ttf") format("truetype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+.art-page.ws-notes {position:relative}
+.ws-notes .forma-page-content {column-rule:1px solid #b2b2b2}
+.art-page.ws-notes:not([data-paginated]) > .ws-masthead {
+  position:absolute;top:64px;left:48px;right:48px;
+}
+.art-page.ws-notes .forma-page > .ws-masthead[data-page-furniture] {top:64px!important}
+.art-page.ws-notes .forma-page > .ws-footer[data-page-furniture] {bottom:62px!important}
+.art-page.ws-notes .ws-masthead {
+  display:flex;align-items:flex-start;gap:15px;padding:0;border:0;
+  font:400 12px/1.42 "Shadows Into Light Two","Bradley Hand",cursive;letter-spacing:normal;text-transform:none;color:#141414;
+}
+.ws-masthead-mark {
+  display:grid;place-items:center;isolation:isolate;position:relative;
+  width:65px;height:66px;flex:none;color:#fff;
+}
+.ws-masthead-mark::before,.ws-masthead-mark::after {
+  content:"";position:absolute;z-index:-1;width:17px;height:65px;
+  border:2px solid #184d8b;box-shadow:inset 0 0 0 1px #fff;
+  background:#2161a6;transform:rotate(45deg);
+}
+.ws-masthead-mark::after {transform:rotate(-45deg)}
+.ws-masthead-mark b {
+  display:grid;place-items:center;border:1px solid #fff;border-radius:50%;width:30px;height:30px;
+  background:#194987;font:700 8px/1 Arial,sans-serif;
+}
+.ws-masthead-text {flex:1;min-width:0}
+.ws-masthead-line {display:flex;align-items:stretch;border-bottom:1px solid #1155cc}
+.ws-masthead-line h1 {
+  flex:1;margin:0;padding:0 0 5px;font:700 33px/1.23 "Shadows Into Light Two","Bradley Hand",cursive;
+  letter-spacing:-.035em;color:#080808;
+}
+.ws-course {
+  display:grid;place-items:center;min-width:88px;padding:0 9px;background:#b4a7d6;
+  color:#fff;font-size:13px;font-weight:700;
+}
+.ws-masthead-text p {margin:4px 0 0;font-size:13px}
+.ws-notes .forma-page-content p,.ws-notes:not([data-paginated]) > p {margin:0 0 12px}
+.ws-notes .ws-bar {
+  margin:0 0 13px;padding:3px 7px;min-height:23px;
+  font:400 13px/17px "Shadows Into Light Two","Bradley Hand",cursive;text-align:center;
+}
+.ws-notes .ws-bar:not(:first-child) {margin-top:4px}
+.ws-notes .ws-remark {margin:0 0 14px}
+.ws-notes .ws-remark h3 {
+  margin:0 0 3px;border-bottom:1px solid #674ea7;color:#432580;
+  font:700 13px/1.26 "Shadows Into Light Two","Bradley Hand",cursive;
+}
+.ws-notes .ws-remark p {margin:0}
+.art-page.ws-notes .doc-table.ws-table {
+  width:100%;margin:0 0 14px;border-collapse:collapse;font-size:12px;line-height:1.38;
+}
+.art-page.ws-notes .doc-table.ws-table :is(th,td) {
+  padding:6px;text-transform:none;letter-spacing:normal;font:inherit;vertical-align:top;
+  border:0;background:#ead1dc;color:#141414;
+}
+.art-page.ws-notes .doc-table.ws-table thead th {background:#d5a6bd;text-align:left}
+.art-page.ws-notes .doc-table.ws-table[data-border="grid"] :is(th,td)+:is(th,td) {border-left:1px solid #141414}
+.art-page.ws-notes .doc-table.ws-table[data-border="grid"] thead th {border-bottom:1px solid #141414}
+.art-page.ws-notes .doc-table.ws-table-plain :is(th,td),
+.art-page.ws-notes .doc-table.ws-table-plain thead th {background:#fff;text-align:center}
+.art-page.ws-notes .doc-table.ws-table-plain[data-border="grid"] :is(th,td) {border:1px solid #777}
+.ws-notes figure {margin:0 0 14px!important}
+.ws-notes figure img {max-width:100%}
+.ws-notes figure figcaption {font:inherit!important;color:inherit!important;margin-top:4px!important}
+.ws-notes :is(ul,ol) {margin:0 0 13px;padding-left:23px}
+.ws-notes li :is(ul,ol) {margin:0;padding-left:22px}
+.art-page.ws-notes .ws-footer {
+  display:grid;grid-template-columns:175px 1fr 54px;align-items:stretch;
+  gap:0;padding:0;border:0;font:11px/24px "Shadows Into Light Two","Bradley Hand",cursive;letter-spacing:normal;text-transform:none;
+}
+.ws-footer-label,.ws-footer-byline {border-top:1px solid #1155cc}
+.ws-footer-label {background:#b4a7d6;color:#fff;text-align:center}
+.ws-footer-byline {padding-left:4px;color:#131313}
+.ws-footer .doc-page-num {border-top:1px solid #545454;text-align:right;font-family:Arial,sans-serif}

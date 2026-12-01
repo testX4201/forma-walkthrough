@@ -1,0 +1,57 @@
+@font-face{font-family:Inter;src:url('../assets/fonts/inter-var.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:#f5f5f7;background:#000;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100vh}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,a,select{touch-action:manipulation}:focus-visible{outline:2px solid #2997ff;outline-offset:4px}::selection{background:#b3d7ff;color:#111}.skip{position:absolute;left:12px;top:-80px;z-index:10;padding:12px;background:#fff;color:#000}.skip:focus{top:10px}.account-nav{max-width:1320px;margin:auto;height:82px;padding:0 40px;display:flex;align-items:center;justify-content:space-between}.account-logo{display:inline-flex;align-items:center;font-size:24px;font-weight:650;letter-spacing:-.04em}.account-logo [data-logo]{width:22px;height:30px;display:block}.face{width:100%;height:100%;display:block}.face .body{fill:#f5f5f7}.face .eyes{fill:#101010}.account-nav nav{display:flex;align-items:center;gap:28px;font-size:14px;color:#c9c9ce}.account-nav nav a:hover,.account-footer a:hover{color:#fff}.nav-button{background:#1d1d1f;padding:11px 17px;border-radius:999px;color:#fff}.pricing-main{max-width:1160px;margin:auto;padding:84px 30px 110px}.pricing-intro{max-width:680px;margin:0 auto;text-align:center}.eyebrow{font-size:14px!important;color:#a1a1a6!important;margin-bottom:18px!important}.pricing-intro h1,.signup-heading h1{margin:0;font-weight:500;letter-spacing:-.04em;line-height:1.06}.pricing-intro h1{font-size:clamp(45px,6vw,72px)}.pricing-intro>p:last-child{max-width:555px;margin:24px auto 0;color:#a1a1a6;font-size:17px;line-height:1.55}.billing{display:flex;width:max-content;margin:46px auto 28px;padding:4px;background:#1b1b1d;border-radius:999px}.billing button{border:0;color:#aaa;background:transparent;border-radius:999px;padding:10px 20px;cursor:pointer}.billing button[aria-pressed=true]{color:#111;background:#f5f5f7}.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.price-card{background:#111113;border-radius:26px;padding:30px;display:flex;flex-direction:column;min-height:425px}.price-card.featured{background:#1b1b1e}.price-card h2{font-size:19px;margin:0;font-weight:600}.price-amount{display:flex;align-items:baseline;gap:5px;margin:35px 0 4px}.price-value{font-size:46px;letter-spacing:-.04em;font-weight:500}.price-unit{color:#aaa;font-size:14px}.talk{font-size:37px;letter-spacing:-.04em;font-weight:500}.price-billing{color:#a1a1a6;font-size:14px;margin:0;min-height:22px}.primary-button{display:flex;align-items:center;justify-content:center;border:0;border-radius:999px;min-height:48px;background:#303033;color:white;font-weight:600;font-size:14px;cursor:pointer}.primary-button{background:#0071e3}.primary-button:hover{background:#0062c4}.price-includes{border-top:1px solid #343438;padding-top:22px;margin-top:auto}.price-includes>p{font-size:13px;color:#a1a1a6;margin:0 0 16px}.price-includes ul{padding:0;margin:0;list-style:none;display:grid;gap:13px}.price-includes li{display:flex;gap:10px;font-size:14px;line-height:1.45;color:#e2e2e5}.price-includes svg{width:16px;height:16px;flex:none;margin-top:2px}.price-note{padding:100px 0 70px;text-align:center}.price-note h2,.price-faq h2{font-size:clamp(30px,4vw,44px);font-weight:500;letter-spacing:-.03em;margin:0}.price-note p{color:#a1a1a6;line-height:1.6;max-width:500px;margin:18px auto 0}.price-faq{border-top:1px solid #29292c;padding-top:65px;display:grid;grid-template-columns:1fr 1.5fr;gap:50px}.price-faq details{border-bottom:1px solid #29292c}.price-faq summary{padding:22px 28px 22px 0;cursor:pointer;list-style:none;font-size:16px;position:relative}.price-faq summary::-webkit-details-marker{display:none}.price-faq summary:after{content:'+';position:absolute;right:0;color:#aaa;font-size:22px;top:17px}.price-faq details[open] summary:after{content:'−'}.price-faq details p{margin:0 0 22px;color:#a1a1a6;line-height:1.6;font-size:15px}.account-footer{max-width:1320px;margin:auto;padding:28px 40px 36px;display:flex;justify-content:space-between;gap:20px;border-top:1px solid #242426;color:#8f8f95;font-size:13px}.signup-page{display:flex;flex-direction:column}.signup-main{width:min(100% - 40px,400px);margin:auto;padding:55px 0 90px}.signup-heading{text-align:center;margin-bottom:36px}.signup-mark{width:55px;height:68px;margin:0 auto 24px}.signup-heading h1{font-size:40px}.signup-heading p{color:#a1a1a6;line-height:1.55;margin:14px 0 0;font-size:15px}#waitlist-form{display:grid;gap:0}#waitlist-form label{font-size:14px;font-weight:550;margin:0 0 9px}#waitlist-form label span{font-size:12px;color:#909096;font-weight:400;margin-left:5px}#waitlist-form input,#waitlist-form select{width:100%;height:52px;color:#f5f5f7;background:#171719;border:1px solid #3a3a3e;border-radius:10px;padding:0 15px;margin-bottom:22px;outline-offset:2px}#waitlist-form input::placeholder{color:#85858b}#waitlist-form select{cursor:pointer}#waitlist-form .primary-button{margin-top:6px;width:100%}.form-note{color:#929298;text-align:center;font-size:12px;line-height:1.6;margin:18px 10px 0}.form-error{color:#ff9292;font-size:14px;line-height:1.4;margin:0 0 14px}.form-success{text-align:center;color:#a1a1a6;line-height:1.5}.form-success h2{color:#fff;font-size:24px}.form-success a{color:#79baff}.signup-page .account-footer{width:100%}[hidden]{display:none!important}@media(max-width:760px){.account-nav{height:72px;padding:0 20px}.account-nav nav{gap:16px;font-size:13px}.pricing-main{padding:62px 20px 75px}.price-grid{grid-template-columns:1fr;max-width:460px;margin:auto}.price-card{min-height:0}.price-includes{margin-top:0}.price-note{padding:80px 0 60px}.price-faq{grid-template-columns:1fr;gap:20px}.account-footer{padding:24px 20px 30px}.signup-main{padding:50px 0 75px}}@media(max-width:380px){.account-nav nav{gap:10px}.account-nav nav a{font-size:12px}.nav-button{padding:10px 12px}.signup-heading h1{font-size:35px}}
+
+#waitlist-form .consent-row{display:flex;align-items:flex-start;gap:11px;font-weight:400;font-size:13px;line-height:1.55;margin:0 0 20px;color:#c9c9ce}#waitlist-form .consent-row input{flex:none;width:17px;height:17px;padding:0;margin:2px 0 0;accent-color:#0071e3}#waitlist-form .consent-row span{font-size:13px;color:inherit;margin:0}.primary-button:disabled{opacity:.65;cursor:wait}.selected-plan{padding:12px 14px;margin:0 0 24px;border:1px solid #3a3a3e;border-radius:10px;font-size:13px;line-height:1.5;color:#c9c9ce}.form-success:focus{outline:none}.signup-main{padding-top:40px}#waitlist-form input[aria-invalid=true]{border-color:#ff9292}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.signup-page .account-nav{width:100%;flex-shrink:0}.account-nav{margin:0 auto}.signup-page .account-footer{flex-shrink:0}
+
+/* November 2026: pricing and the waitlist follow the launch page and the app:
+   Instrument Serif headings, Glacial Indifference text, the night-blue ground
+   and the app's one blue. */
+@font-face{font-family:"Instrument Serif";src:url(../assets/fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Glacial Indifference";src:url(../assets/fonts/glacial-indifference/GlacialIndifference-Regular.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"Glacial Indifference";src:url(../assets/fonts/glacial-indifference/GlacialIndifference-Bold.otf) format("opentype");font-weight:700;font-display:swap}
+:root{--ground:#0b0d12;--panel:#141821;--panel-2:#1a1f2a;--line:rgb(255 255 255/.08);--line-2:rgb(255 255 255/.14);--ink:#eef1f6;--ink-2:#b4bccb;--ink-3:#8f98a9;--action:#0a7cff;--action-h:#2b8fff;font-family:"Glacial Indifference",-apple-system,BlinkMacSystemFont,sans-serif;background:var(--ground);color:var(--ink)}
+body{background:var(--ground);font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:var(--action);color:#fff}
+:focus-visible{outline-color:#5aa9ff}
+.account-nav{max-width:none;height:72px;padding:0 max(24px,calc((100vw - 1280px) / 2));border-bottom:1px solid var(--line)}
+.account-logo{align-items:flex-end;font:700 24px/1 "Glacial Indifference",sans-serif;letter-spacing:-.01em}
+.account-logo [data-logo]{width:15px;height:19px;margin-right:1px;transform:translateY(-1px)}
+.face .eyes,.face .eye{fill:var(--ground)}
+.account-nav nav{font-size:16px;color:var(--ink-2);gap:28px}
+.nav-button{background:var(--action);padding:0 24px;height:44px;display:inline-flex;align-items:center;border-radius:999px;color:#fff;transition:background-color .2s,transform .2s}
+.nav-button:hover{background:var(--action-h);transform:translateY(-1px)}
+.pricing-intro h1,.signup-heading h1,.price-note h2,.price-faq h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.pricing-intro h1{font-size:clamp(52px,6vw,84px);line-height:1}
+.pricing-intro>p:last-child,.price-note p,.price-faq details p,.signup-heading p{color:var(--ink-2);font-size:17px}
+.billing{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.billing button{color:var(--ink-2);font-size:16px}
+.billing button[aria-pressed=true]{background:var(--ink);color:var(--ground)}
+.price-card{background:var(--panel);border-radius:20px;gap:28px;box-shadow:inset 0 0 0 1px var(--line)}
+.price-card.featured{background:var(--panel-2);box-shadow:inset 0 0 0 1px var(--line-2)}
+.price-card h2{font:400 30px/1.1 "Instrument Serif",Georgia,serif}
+.price-value,.talk{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:0}
+.price-value{font-size:58px}
+.price-unit,.price-billing,.price-includes>p{color:var(--ink-3);font-size:15px}
+.primary-button{min-height:48px;font-weight:400;font-size:16px;letter-spacing:.01em;background:rgb(255 255 255/.07);box-shadow:inset 0 0 0 1px var(--line-2);transition:background-color .2s,transform .2s}
+.primary-button{background:var(--action);box-shadow:none}
+.primary-button:hover{background:var(--action-h);transform:translateY(-1px)}
+.primary-button:active{transform:scale(.97)}
+.price-includes{border-color:var(--line)}
+.price-includes li{color:var(--ink);font-size:16px}
+.price-note h2,.price-faq h2{font-size:clamp(36px,4vw,56px)}
+.price-faq{border-color:var(--line)}
+.price-faq details{border-color:var(--line)}
+.price-faq summary{font-size:18px}
+.account-footer{max-width:none;padding:28px max(24px,calc((100vw - 1280px) / 2)) 36px;border-color:var(--line);color:var(--ink-3);font-size:14px}
+.signup-heading h1{font-size:56px;line-height:1}
+.signup-mark{width:52px;height:66px}
+#waitlist-form label{font-weight:400;font-size:15px}
+#waitlist-form input,#waitlist-form select{background:var(--panel);border-color:var(--line-2);font-size:16px}
+.form-note{color:var(--ink-3);font-size:13px}
+.form-success h2{font:400 34px/1.1 "Instrument Serif",Georgia,serif}
+.form-success a{color:#5aa9ff}
+@media (max-width:640px){.account-nav nav a:not(.nav-button){display:none}.price-grid{grid-template-columns:1fr}.price-faq{grid-template-columns:1fr}}
+/* Cards share two rows so the inclusions rule sits on one line across plans. */
+@media (min-width:761px){.price-grid{grid-template-rows:auto 1fr}.price-card{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:28px}.price-includes{margin-top:0;align-self:start}}

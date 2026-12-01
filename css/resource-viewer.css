@@ -1,0 +1,32 @@
+/* A quiet viewing surface gives the classroom page the entire stage. */
+.viewer [hidden]{display:none!important}
+.viewer{min-height:100vh;background:#202124;color:#f5f5f7;font:400 14px/1.45 var(--ui)}
+.viewer-bar{position:sticky;top:0;z-index:10;background:#101112;border-bottom:1px solid #38393c;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.viewer-title{min-width:0}.viewer-title h1{font-size:15px;line-height:1.4;font-weight:500;letter-spacing:-.01em}.viewer-title p{font-size:12px;color:#b1b3b8;margin:4px 0 0}
+.viewer-back{display:inline-block;color:#c5c7cc;font-size:12px;text-decoration:none;margin-bottom:9px}.viewer-back:hover{color:#fff;text-decoration:underline}
+.viewer-actions{display:flex;align-items:center;gap:10px;flex:none}
+.viewer button,.viewer select,.viewer-actions>a{height:40px;border:1px solid #484a4e;border-radius:7px;padding:0 13px;background:#242528;color:#f5f5f7;font:500 13px var(--ui);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.viewer button.print{background:#f5f5f7;color:#111;border-color:#f5f5f7}
+.viewer-actions button:hover{filter:brightness(1.12)}
+.viewer-tools{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;gap:16px;border-bottom:1px solid #38393c;background:#191a1c}
+.viewer-tools label{display:flex;gap:10px;align-items:center;font-size:12px;color:#c5c7cc}.viewer-tools select{height:34px;font-weight:400}
+.viewer-pager{display:flex;align-items:center;gap:18px;font-size:12px}.viewer-pager a{display:inline-flex;align-items:center;min-height:34px;text-decoration:none;color:#d5d7db}.viewer-pager a:hover{text-decoration:underline}
+.viewer-tip{margin:0;padding:12px 28px;color:#b1b3b8;font-size:12px}
+.viewer-stage{width:100%;overflow:auto;overscroll-behavior-x:contain;padding:12px 24px 56px;scrollbar-color:#74787d #202124}
+.resource-space{position:relative;margin:0 auto;width:var(--scaled-w);height:var(--scaled-h);min-width:0}
+.resource-paper{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--scale));width:var(--natural-w);height:var(--natural-h);color-scheme:light;text-align:left;box-shadow:0 18px 50px -12px #0007;isolation:isolate}
+.resource-paper>.art-page{width:794px;height:1123px}.resource-paper>.art-slide{width:640px;height:360px}.resource-paper>.art-spread{width:1612px}.resource-paper .objective{box-shadow:none}
+.viewer-fallback{max-width:600px;margin:80px auto;padding:24px}
+@media(max-width:650px){.viewer-bar{padding:14px 16px;align-items:flex-start;flex-wrap:wrap;gap:13px}.viewer-title{flex-basis:100%}.viewer-actions{width:100%;gap:8px}.viewer-actions button,.viewer-actions>a{flex:1;padding:0 10px;font-size:12px}.viewer-tools{padding:10px 16px;gap:8px}.viewer-pager{gap:12px;font-size:11px}.viewer-tools label>span{display:none}.viewer-tip{padding:10px 16px;font-size:11px}.viewer-stage{padding:10px 16px 40px}.viewer select{max-width:136px}}
+@media print{
+ @page{size:A4;margin:0}
+ html,body,.viewer{margin:0!important;padding:0!important;background:#fff!important;color-scheme:light}
+ .viewer-bar,.viewer-tools,.viewer-tip,.viewer-fallback{display:none!important}
+ .viewer-stage,.resource-space{padding:0!important;margin:0!important;width:auto!important;height:auto!important;overflow:visible!important}
+ .resource-paper{position:static!important;transform:none!important;width:auto!important;height:auto!important;box-shadow:none!important}
+ .resource-paper>.art-spread{display:block;width:auto!important}
+ .resource-paper .art-page{width:210mm!important;height:297mm!important;overflow:hidden!important;box-shadow:none!important;break-after:page;page-break-after:always}
+ .resource-paper .art-page:last-child{break-after:auto;page-break-after:auto}
+ .resource-paper .art-slide{box-shadow:none!important}
+ .resource-paper *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

@@ -1,0 +1,82 @@
+{
+  "note": "No AI image generation is used. All imagery is HTML/CSS/SVG drawn in code; resource backdrops are CSS gradients. History, Geography and Science handouts are rewritten teacher resources styled after the user's own notes; names, crests and assessment codes from those notes are not used, and their photographs are not included. New resources and mathematical diagrams are original prepared examples. The mathematics page designs were informed by Evan Chen and CJ Quines handouts, without reproducing their prose or problem sets. The hero and walkthrough composers use CSS glass. The movable helper reuses the original Forma F authored in js/faces.js. No character, crop or pixel asset from the OpenAI reference screenshot is included.",
+  "assets": [
+    {
+      "path": "assets/paper-fibre-{light,dark}.png",
+      "kind": "procedural texture",
+      "source": "Static frame rendered with Paper Shaders PaperTexture, seed 4, no folds or creases; converted to low-opacity monochrome fibre masks",
+      "license": "licenses/studio/paper-shaders-NOTICE.txt"
+    },
+    {
+      "path": "assets/fonts/glacial-indifference/",
+      "kind": "font",
+      "source": "Glacial Indifference, Hanken Design Co., original unmodified Font Squirrel OTF files",
+      "license": "assets/fonts/glacial-indifference/OFL.txt (SIL OFL 1.1, Reserved Font Name Glacial Indifference)"
+    },
+    {
+      "path": "assets/fonts/inter-var.woff2",
+      "kind": "font",
+      "source": "Inter (variable, opsz+wght) via @fontsource-variable/inter",
+      "license": "licenses/inter.txt (SIL OFL 1.1)"
+    },
+    {
+      "path": "assets/fonts/arimo-400.woff2",
+      "kind": "font",
+      "source": "Arimo, metric-compatible with Arial, via @fontsource/arimo",
+      "license": "licenses/arimo.txt (SIL OFL 1.1)"
+    },
+    {
+      "path": "assets/fonts/arimo-700.woff2",
+      "kind": "font",
+      "source": "Arimo Bold via @fontsource/arimo",
+      "license": "licenses/arimo.txt (SIL OFL 1.1)"
+    },
+    {
+      "path": "assets/fonts/arimo-400-italic.woff2",
+      "kind": "font",
+      "source": "Arimo Italic via @fontsource/arimo",
+      "license": "licenses/arimo.txt (SIL OFL 1.1)"
+    },
+    {
+      "path": "assets/fonts/lexend-var.woff2",
+      "kind": "font",
+      "source": "Lexend (variable) via @fontsource-variable/lexend; used for the History and Science handouts",
+      "license": "licenses/lexend.txt (SIL OFL 1.1)"
+    },
+    {
+      "path": "assets/fonts/oswald-var.woff2",
+      "kind": "font",
+      "source": "Oswald (variable) via @fontsource-variable/oswald; used for the Geography handout headings",
+      "license": "licenses/oswald.txt (SIL OFL 1.1)"
+    },
+    {
+      "path": "favicon.svg",
+      "kind": "vector",
+      "source": "Forma F character, authored SVG (js/faces.js)"
+    },
+    {
+      "path": "assets/vendor/katex/",
+      "kind": "math-typesetting-library-and-fonts",
+      "source": "KaTeX 0.16.22 from the official npm package; self-hosted CSS, ES module and font files",
+      "license": "assets/vendor/katex/LICENSE (library); assets/vendor/katex/fonts/OFL.txt (fonts)"
+    },
+    {
+      "path": "assets/studio/latex-editor.js",
+      "kind": "bundled npm code",
+      "source": "CodeMirror 6 packages (@codemirror/* 6.x, @lezer/*) bundled by esbuild for the LaTeX editor",
+      "license": "licenses/studio/codemirror-MIT.txt (MIT)"
+    },
+    {
+      "path": "assets/vendor/pdfjs/",
+      "kind": "vendored npm code",
+      "source": "pdfjs-dist 5.4.530 build files (pdf.min.mjs, pdf.worker.min.mjs) from Mozilla PDF.js",
+      "license": "licenses/studio/pdfjs-Apache-2.txt (Apache-2.0)"
+    },
+    {
+      "path": "assets/latex-templates/*/thumb.png",
+      "kind": "generated raster",
+      "source": "Template first pages compiled with LuaLaTeX and rasterised locally by tools/make-latex-thumbs.mjs",
+      "license": "(generated from the same repository's templates)"
+    }
+  ]
+}

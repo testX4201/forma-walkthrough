@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When evidence challenges belief — example handout (Forma concept)</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="css/doc.css">
+<style>
+@font-face{font-family:"Inter V";src:url(assets/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+body{margin:0;background:#000;font:500 15px/1.4 "Inter V",system-ui,sans-serif;color:#f5f5f7}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;max-width:794px;margin:0 auto;padding:20px 16px}
+.bar a,.bar button{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;border:0;font-family:inherit;font-size:15px;font-weight:500;line-height:1;text-decoration:none;cursor:pointer}
+.bar .back{color:#fff;padding:0;text-decoration:underline;text-underline-offset:.22em}
+.bar button{background:#0071e3;color:#fff}
+.bar .alt{background:#1d1d1f;color:#f5f5f7}
+.bar p{flex-basis:100%;margin:0;color:#a1a1a6;font-size:14px}
+.page{display:flex;padding:0 16px 48px;overflow-x:auto}
+.page>*{flex:none;margin-inline:auto;box-shadow:0 30px 70px -20px rgb(0 0 0/.8)}
+.tpl.r{background:#fff}
+:focus-visible{outline:2px solid #2997ff;outline-offset:3px}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .bar{display:none}
+  .page{padding:0;overflow:visible}
+  .page>*{box-shadow:none}
+  .hd-flow,.tpl{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="back" href="./">Back to Forma</a>
+  <button type="button" onclick="print()">Print or save as PDF</button>
+  <a class="alt" id="toggle" href="?rough=1">Show the original Word paste</a>
+  <p id="desc">Prepared example from the Forma concept. One side of A4, black ink only.</p>
+</div>
+<main class="page" id="page" aria-describedby="desc"></main>
+<script type="module">
+import { finishedHandout, roughTemplate } from './js/doc.js';
+const rough = new URLSearchParams(location.search).has('rough');
+const page = document.getElementById('page');
+if (rough) {
+  page.innerHTML = `<div class="tpl r" role="document" aria-label="Original Word paste">${roughTemplate()}</div>`;
+  const t = document.getElementById('toggle');
+  t.href = './teacher-handout.html'; t.textContent = 'Show the finished handout';
+  document.title = 'Original Word paste — example (Forma concept)';
+} else page.innerHTML = finishedHandout();
+</script>
+</body>
+</html>

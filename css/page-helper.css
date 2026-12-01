@@ -1,0 +1,29 @@
+.page-helper{position:fixed;z-index:70;left:0;top:0;width:72px;height:86px;color:#f5f5f7;font:14px/1.4 var(--ui)}
+.page-helper *{box-sizing:border-box}.page-helper [hidden]{display:none!important}
+.ph-pet{display:block;width:72px;height:86px;border:0;padding:0;background:transparent;cursor:grab;touch-action:none;filter:drop-shadow(0 5px 8px #0008)}
+.ph-pet:active{cursor:grabbing}.ph-pet .face{display:block;width:100%;height:100%;pointer-events:none;color:#f5f5f7}
+
+.page-helper button:focus-visible,.page-helper input:focus-visible,.page-helper a:focus-visible{outline:2px solid #8dc8ff;outline-offset:3px}
+.ph-panel,.ph-demo{position:absolute;border:1px solid #ffffff33;background:rgba(28,29,32,.94);box-shadow:0 14px 40px #0009;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.ph-panel{top:var(--ph-panel-top,-300px);left:var(--ph-panel-left,auto);width:min(320px,calc(100vw - 16px));padding:16px;border-radius:20px;max-height:min(360px,calc(100svh - 100px));overflow:auto}
+.ph-heading{display:flex;justify-content:space-between;align-items:start}.ph-heading strong,.ph-heading span{display:block}.ph-heading strong{font-size:15px}.ph-heading span{font-size:11px;color:#babac0;margin-top:2px}.ph-close{border:0;background:#ffffff16;color:#fff;border-radius:50%;font:22px/1 system-ui;width:29px;height:29px;cursor:pointer}
+.ph-close svg,.ph-form button svg,.ph-demo-send svg{display:block;width:17px;height:17px;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ph-intro{color:#d4d4d9;margin:12px 0;font-size:12px}.ph-topics{display:flex;flex-wrap:wrap;gap:6px}.ph-topics button{border:1px solid #ffffff2b;background:#ffffff0d;color:#eee;border-radius:99px;padding:6px 9px;font:inherit;font-size:12px;cursor:pointer}.ph-topics button:hover{background:#ffffff20}
+.ph-answer{font-size:12px;color:#ededf0;line-height:1.45}.ph-answer:not(:empty){margin-top:12px}.ph-answer a{color:#a6d5ff;text-underline-offset:3px}
+.ph-form{display:flex;gap:6px;margin-top:12px}.ph-form input{min-width:0;flex:1;border:1px solid #ffffff24;border-radius:12px;background:#111215;color:#fff;padding:9px 10px;font:12px inherit}.ph-form button,.ph-demo-send{flex:none;width:31px;height:31px;border:0;border-radius:50%;background:#f5f5f7;color:#111;font:20px/1 system-ui;cursor:pointer}
+.ph-demo{width:var(--ph-demo-width,330px);border-radius:18px;padding:9px 11px}.ph-demo-label{display:block;color:#d0d0d5;font-size:10px;margin:0 0 5px}.ph-demo-field{display:flex;align-items:center;gap:8px;min-height:32px}.ph-demo-text{min-width:0;flex:1;color:#fff;background:transparent;border:0;outline:0;padding:0;font:inherit;font-size:12px;line-height:1.3}.ph-demo-send.is-pressed{background:#0071e3;color:#fff;transform:scale(.9)}
+.ph-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){.ph-pet{width:58px;height:69px}.page-helper{width:58px;height:69px}.ph-demo{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.page-helper[data-demo]{transition:none}.page-helper *{scroll-behavior:auto}}
+
+.ph-form input{font:inherit;font-size:12px}.ph-form button{width:38px;height:38px}.ph-topics button{min-height:34px}.ph-close{width:34px;height:34px}.ph-demo-label{font-size:11px}.ph-demo{background:rgba(35,37,41,.76);-webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%)}
+
+.walkthrough-cursor.cursor,.walkthrough-ripple.ripple{position:fixed;z-index:80;pointer-events:none}
+
+/* The walkthrough has its own stationary composer, with no travelling pet. */
+.page-helper[hidden],.walkthrough-composer[hidden]{display:none!important}
+.walkthrough-composer{position:fixed;z-index:70;box-sizing:border-box;color:#f5f5f7;font:14px/1.4 var(--ui);overflow:hidden}
+.walkthrough-composer .ph-demo-field,.walkthrough-composer .ph-demo-label{position:relative;z-index:2}
+.walkthrough-composer .ph-demo-send{display:grid;place-items:center;transition:background 160ms,transform 160ms}
+.walkthrough-composer .ph-demo-send.is-pressed{background:#f5f5f7;color:#111;transform:scale(.88)}
+.walkthrough-composer .ph-demo-send:focus-visible{outline:2px solid #b3d7ff;outline-offset:3px}

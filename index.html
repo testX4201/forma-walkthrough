@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en-AU" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forma: the Mac app for teaching materials</title>
+<meta name="description" content="Forma is a Mac app for teachers: worksheets, exam papers, diagrams and slides on A4 pages, with past-paper practice and rubric marking. Files stay on your Mac.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta property="og:title" content="Forma: the Mac app for teaching materials">
+<meta property="og:description" content="Worksheets, exam papers, diagrams and slides on A4 pages, with past-paper practice and rubric marking, saved on your Mac.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/site/app-home-1440.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d12">
+<meta name="color-scheme" content="dark">
+<!-- <link rel="canonical" href="…"> once the public domain is chosen -->
+<link rel="icon" href="favicon.svg">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/glacial-indifference/GlacialIndifference-Regular.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" as="image" href="assets/site/app-home-1440.webp" imagesrcset="assets/site/app-home-1440.webp 1440w, assets/site/app-home-2880.webp 2880w" imagesizes="(min-width: 1440px) 1280px, calc(100vw - 48px)">
+<link rel="stylesheet" href="css/doc.css">
+<link rel="stylesheet" href="css/handouts.css">
+<link rel="stylesheet" href="css/resources.css">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/math-resources.css">
+<link rel="stylesheet" href="css/page-helper.css">
+<link rel="stylesheet" href="css/launch.css">
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 20 20"><path d="M6 4.2v11.6c0 .5.6.8 1 .5l9-5.8c.4-.3.4-.8 0-1L7 3.7c-.4-.3-1 0-1 .5Z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 20 20"><rect x="5" y="4" width="3.4" height="12" rx=".8" fill="currentColor"/><rect x="11.6" y="4" width="3.4" height="12" rx=".8" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M3.5 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 20 20"><path d="M10 3.5v12m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 20 20"><path d="M7.5 5 4 8.5 7.5 12M4.5 8.5h7a4.5 4.5 0 0 1 0 9H9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3.5 6.5h13M3.5 13.5h13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 20 20"><path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="c-arrow" viewBox="0 0 24 24"><path d="M5 2.5v17.2l4.4-4.2 2.9 6.6 3-1.3-2.9-6.5h6.1Z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="logo" href="#top" aria-label="Forma, back to the top"><span class="logo-f" data-face="forma"></span><span class="logo-rest">orma</span></a>
+    <nav class="nav-links" id="nav-links" aria-label="Sections">
+      <a href="#create">Create</a>
+      <a href="#assistant">Assistant</a>
+      <a href="#study">Study</a>
+      <a href="#mark">Mark</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="#questions">Questions</a>
+      <a class="btn btn--primary nav-sheet-action" href="#private-beta">Private beta</a>
+    </nav>
+    <a class="btn btn--primary nav-action" href="#private-beta">Private beta</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open the menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- Hero: centred, product window in a lit frame. Screenshots are the real app (dist/workspace.html), captured 19 Nov 2026. -->
+<section class="hero" aria-labelledby="hero-title" data-enter>
+  <div class="wrap hero-text">
+    <p class="hero-pill"><span class="dot" aria-hidden="true"></span>Private beta for Apple silicon Macs, M1 or newer</p>
+    <h1 id="hero-title">The Mac app for teaching materials</h1>
+    <p class="hero-lead">Make worksheets, exam papers, diagrams and slides on real A4 pages, then practise past HSC questions and mark student work in the same app. Files stay on your Mac.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="#private-beta">About the private beta</a>
+      <a class="btn btn--secondary" href="#film"><span data-launch-film-label>Watch a worksheet change</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+    <div class="hero-frame">
+      <picture>
+        <img src="assets/site/app-home-1440.webp" srcset="assets/site/app-home-1440.webp 1440w, assets/site/app-home-2880.webp 2880w" sizes="(min-width: 1440px) 1280px, calc(100vw - 48px)" width="1440" height="900" alt="Forma’s Home screen at night with its folders open: Recent, Templates and LaTeX papers above three project spaces, which are also listed in the sidebar." fetchpriority="high">
+      </picture>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="create" aria-labelledby="create-title">
+  <div class="wrap">
+    <h2 id="create-title">Pages, slides and figures in one document</h2>
+    <p class="intro">Write on paginated A4, show the same document as slides, and draw exam figures that stay editable.</p>
+    <div class="grid split tour" data-tour>
+      <div class="split-text tour-list" role="tablist" aria-orientation="vertical" aria-label="Ways to work on a document">
+        <button class="tour-tab" type="button" role="tab" id="tab-page" aria-controls="panel-page" aria-selected="true">
+          <span class="tour-name">Page</span><span class="tour-line">A4 pages with equations, tables, paragraph styles, layers, comments and review history.</span>
+        </button>
+        <button class="tour-tab" type="button" role="tab" id="tab-slides" aria-controls="panel-slides" aria-selected="false" tabindex="-1">
+          <span class="tour-name">Slides</span><span class="tour-line">The same document as a 16:9 or 4:3 deck, with speaker notes, Present and PowerPoint export.</span>
+        </button>
+        <button class="tour-tab" type="button" role="tab" id="tab-draw" aria-controls="panel-draw" aria-selected="false" tabindex="-1">
+          <span class="tour-name">Draw</span><span class="tour-line">Exam diagrams from ready kits or a short script, printed at the size you set.</span>
+        </button>
+        <button class="tour-tab" type="button" role="tab" id="tab-search" aria-controls="panel-search" aria-selected="false" tabindex="-1">
+          <span class="tour-name">Search</span><span class="tour-line">Press ⌘K to find any document or command, from “Draw a figure” to “Export Word”.</span>
+        </button>
+      </div>
+      <div class="split-visual tour-stage">
+        <div class="frame tour-panel" role="tabpanel" id="panel-page" aria-labelledby="tab-page">
+          <img src="assets/site/app-editor-1440.webp" srcset="assets/site/app-editor-1440.webp 1440w, assets/site/app-editor-2880.webp 2880w" sizes="(min-width: 1024px) 737px, calc(100vw - 48px)" width="1440" height="900" loading="lazy" alt="A completing-the-square handout open in Page, with the formatting ribbon above it and the library of folders and documents beside it.">
+        </div>
+        <div class="frame tour-panel" role="tabpanel" id="panel-slides" aria-labelledby="tab-slides" hidden>
+          <img src="assets/site/app-slides-1440.webp" srcset="assets/site/app-slides-1440.webp 1440w, assets/site/app-slides-2880.webp 2880w" sizes="(min-width: 1024px) 737px, calc(100vw - 48px)" width="1440" height="900" loading="lazy" alt="The same handout in Slides: a filmstrip of five slides and the title slide, with theme, aspect ratio, Present and Export controls.">
+        </div>
+        <div class="frame tour-panel" role="tabpanel" id="panel-draw" aria-labelledby="tab-draw" hidden>
+          <img src="assets/site/app-draw-1440.webp" srcset="assets/site/app-draw-1440.webp 1440w, assets/site/app-draw-2880.webp 2880w" sizes="(min-width: 1024px) 737px, calc(100vw - 48px)" width="1440" height="900" loading="lazy" alt="Forma Draw showing a solid of revolution: a bowl formed by y equals x squared, with its script and inspector on the right.">
+        </div>
+        <div class="frame tour-panel" role="tabpanel" id="panel-search" aria-labelledby="tab-search" hidden>
+          <img src="assets/site/app-search-1440.webp" srcset="assets/site/app-search-1440.webp 1440w, assets/site/app-search-2880.webp 2880w" sizes="(min-width: 1024px) 737px, calc(100vw - 48px)" width="1440" height="900" loading="lazy" alt="The command palette over a document, searching “draw” and listing Draw a figure and Draw this question.">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section moment" id="layers" aria-labelledby="blow-title" data-moment>
+  <div class="wrap">
+    <h2 id="blow-title">Every block on the page is a layer</h2>
+    <p class="intro">Scroll to take a circle geometry handout apart. In Forma each block can be hidden, locked or moved from the Layers panel.</p>
+  </div>
+  <div class="blow-story">
+    <div class="blow-stage">
+      <div class="blow-cam" aria-hidden="true"><div class="blow-plane"><div class="blow-tilt">
+        <div class="bl bl-page"></div><div class="bl bl-table"></div><div class="bl bl-diagram"></div><div class="bl bl-text"></div>
+      </div></div></div>
+      <svg class="blow-leaders" aria-hidden="true"></svg>
+      <div class="blow-labels" aria-hidden="true"></div>
+      <div class="blow-badge" aria-hidden="true">Selected: the circle diagram</div>
+      <p class="blow-cap" aria-live="polite"></p>
+      <p class="blow-note">Prepared example</p>
+    </div>
+  </div>
+</section>
+
+<section class="section moment" id="film" aria-labelledby="watch-title" data-moment>
+  <div class="wrap">
+    <template id="launch-film-template">
+      <div class="launch-film">
+        <h2>Watch the Forma launch film</h2>
+        <div class="frame">
+          <video controls playsinline preload="none" poster="assets/site/app-editor-1440.webp" aria-label="Forma launch film">
+            <source src="assets/site/forma-launch.mp4" type="video/mp4">
+            <track src="assets/site/forma-launch.vtt" kind="captions" srclang="en" label="English">
+          </video>
+        </div>
+      </div>
+    </template>
+    <p class="sr-only" role="status" data-launch-film-status></p>
+    <div id="watch">
+      <h2 id="watch-title">A Word worksheet, rebuilt for A4</h2>
+      <p class="intro">Scroll, or press Play, to follow one prepared edit from a table pasted out of Word to a page that prints on one side of A4.</p>
+    </div>
+  </div>
+  <div class="story">
+    <div class="stage" id="stage" tabindex="-1">
+      <div class="cam-area" aria-hidden="true"></div>
+      <div class="cam" aria-hidden="true">
+        <div class="plane">
+          <div class="tilt">
+            <div class="layer l-sheet"><div class="sheet"></div><div class="guides"><i class="g-margin"></i><span class="g-w">210 mm</span><span class="g-h">297 mm</span><span class="g-stamp">Fits one side of A4 · black ink only</span></div></div>
+            <div class="layer l-frames"></div>
+            <div class="layer l-text"></div>
+            <div class="layer l-marks"><svg class="marks" viewBox="0 0 794 1123" preserveAspectRatio="none"><rect class="marquee" x="0" y="0" width="0" height="0" rx="6"/></svg></div>
+            <div class="layer-tags"><span class="tag t-sheet">A4 sheet · 15 mm margins</span><span class="tag t-frames">Structure · 3 tasks, 2 tables</span><span class="tag t-text">Your words · unchanged</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="stage-ui" aria-hidden="true">
+        <svg class="note-link" id="thread"><path d=""/><circle r="4" cx="0" cy="0"/></svg>
+        <div class="note" id="note"><span class="note-who"><span data-face-av="forma-user"></span>Your note</span><p class="note-text"></p><span class="note-apply">Apply</span></div>
+        <div class="badge" id="badge"></div>
+        <div class="measure-tip" id="tip"><span></span><span></span></div>
+        <svg class="cursor" id="cursor" width="26" height="26"><use href="#c-arrow"/></svg>
+        <i class="ripple" id="ripple"></i>
+      </div>
+      <div class="caption" id="caption">
+        <ol class="chapters" id="chapters" aria-label="Steps in the edit"></ol>
+        <div class="caption-body" aria-live="polite">
+          <p class="kind" id="cap-kind"></p>
+          <h3 class="cap-title" id="cap-title"></h3>
+          <p class="cap-text" id="cap-text"></p>
+        </div>
+        <div class="caption-controls">
+          <button class="btn btn--secondary" id="play" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Play the edit</span></button>
+          <span class="disclose">Prepared example</span>
+        </div>
+      </div>
+    </div>
+    <p class="sr-only">The demonstration shows a plain Word worksheet becoming a structured A4 handout in six steps: separating the activities, boxing the word bank, widening the response column, adding writing space and checking the page fits A4. <a href="teacher-handout.html">Open the finished handout</a> as an accessible, printable page.</p>
+  </div>
+</section>
+
+<section class="section" id="try" aria-labelledby="try-title">
+  <div class="wrap">
+    <h2 id="try-title">Edits that stay inside one region</h2>
+    <p class="intro">Pick a part of this prepared handout and apply the note beside it. Only that part changes, and Undo puts it back.</p>
+    <div class="grid split try-board" id="try-board">
+      <aside class="split-text try-panel" id="try-panel" aria-label="Edit controls">
+        <p class="try-step" id="try-step">Select a region on the handout.</p>
+        <div class="try-regions" role="group" aria-label="Regions you can edit" id="try-regions"></div>
+        <div class="try-note" id="try-note" hidden>
+          <span class="note-who"><span data-face-av="forma-user"></span>Your note</span>
+          <p class="try-note-text" id="try-note-text"></p>
+          <div class="try-note-actions"><button class="btn btn--primary" id="try-apply" type="button">Apply to this region</button></div>
+        </div>
+        <div class="try-result" id="try-result" hidden>
+          <p id="try-result-text"></p>
+          <button class="btn btn--secondary" id="try-undo" type="button"><svg aria-hidden="true"><use href="#i-undo"/></svg>Undo</button>
+        </div>
+      </aside>
+      <div class="split-visual try-view" id="try-view"><div class="try-plane" id="try-plane"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="assistant" aria-labelledby="assistant-title">
+  <div class="wrap">
+    <h2 id="assistant-title">Edits from the assistant wait for you</h2>
+    <p class="intro">The assistant is optional and runs on your own DeepSeek account, which may charge for requests.</p>
+    <div class="grid split">
+      <ul class="split-text rows">
+        <li><b>Edit or Ask</b><span>Edit proposes changes you accept or reject. Ask only answers, and can draw on 117 NESA syllabuses.</span></li>
+        <li><b>See what it sends</b><span>Before you send, the composer shows the context size and what goes with it, such as the whole page.</span></li>
+        <li><b>Usage per project</b><span>Each project keeps its requests and estimated cost. Stop ends a reply at once.</span></li>
+        <li><b>Pictures</b><span>Attach up to three photos, page images or original PDF pages to a request.</span></li>
+        
+      </ul>
+      <div class="split-visual frame">
+        <img src="assets/site/app-page-1440.webp" srcset="assets/site/app-page-1440.webp 1440w, assets/site/app-page-2880.webp 2880w" sizes="(min-width: 1024px) 737px, calc(100vw - 48px)" width="1440" height="900" loading="lazy" alt="The assistant panel open beside a handout: “What should change?”, a Connect DeepSeek button, three suggested edits, and a composer set to Edit that shows it will send the whole page.">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="study" aria-labelledby="study-title">
+  <div class="wrap">
+    <h2 id="study-title">Practice from 787 HSC maths papers</h2>
+    <p class="intro">Study holds 9,592 questions from past HSC and school trial papers for Mathematics Extension 1 and 2, from 1994 to 2026.</p>
+    <div class="grid split">
+      <dl class="split-text facts">
+        <div><dt>Topics</dt><dd>Practise one topic, or every topic, by question length and syllabus year.</dd></div>
+        <div><dt>Trial papers</dt><dd>Set a mock exam with its own working time and countdown, then review it.</dd></div>
+        <div><dt>Archive</dt><dd>Browse every paper by school and year, and open the original paper.</dd></div>
+      </dl>
+      <div class="split-visual frame">
+        <img src="assets/site/app-study-1440.webp" srcset="assets/site/app-study-1440.webp 1440w, assets/site/app-study-2880.webp 2880w" sizes="(min-width: 1024px) 737px, calc(100vw - 48px)" width="1440" height="900" loading="lazy" alt="Study for Mathematics Extension 2: “Ready when you are.”, a Start practising button and topic cards for complex numbers, proof, integration, vectors and more.">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="mark" aria-labelledby="mark-title">
+  <div class="wrap">
+    <h2 id="mark-title">Marking against your own rubric</h2>
+    <p class="intro">Add the task and your criteria, bring in submissions, then confirm every suggested mark yourself. Scan reading and suggested marks are experimental.</p>
+    <div class="grid split">
+      <ol class="split-text rows steps">
+        <li><b>Task and rubric</b><span>Paste the task, attach your rubric or draft one, then approve it.</span></li>
+        <li><b>Submissions</b><span>Upload scans or documents. Forma reads scans on your Mac, and you check each transcription.</span></li>
+        <li><b>Review marks</b><span>Suggested marks for each criterion stay editable until you confirm them.</span></li>
+      </ol>
+      <div class="split-visual frame">
+        <img src="assets/site/app-mark-1440.webp" srcset="assets/site/app-mark-1440.webp 1440w, assets/site/app-mark-2880.webp 2880w" sizes="(min-width: 1024px) 737px, calc(100vw - 48px)" width="1440" height="900" loading="lazy" alt="An assessment called Calculus: rates of change, with the task on the left and a three-criterion, six-mark rubric ready to approve on the right.">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section g2" id="files" aria-labelledby="files-title" style="--h: 2">
+  <div class="wrap">
+    <div class="g2-row">
+      <h2 id="files-title">Exports for print, Word and PowerPoint</h2>
+      <p class="intro">Every document prints on A4 and leaves in the format your faculty already uses.</p>
+      <div class="grid split">
+        <ul class="split-text rows formats">
+          <li><b>Print and PDF</b><span>Pages break where they break on screen.</span></li>
+          <li><b>Word</b><span>Export .docx, or import one to keep working on it.</span></li>
+          <li><b>PowerPoint</b><span>Export the Slides view as .pptx, or import a deck.</span></li>
+          <li><b>PNG</b><span>One image per page, for a slide or a learning platform.</span></li>
+          <li><b>PDF import</b><span>Open a PDF and edit its text in place, or have the assistant reformat a booklet.</span></li>
+          <li><b>Project backup</b><span>The whole project as one file you can open again.</span></li>
+        </ul>
+        <div class="split-visual frame frame--crop frame--top">
+          <img src="assets/site/app-export-628.webp" srcset="assets/site/app-export-628.webp 628w, assets/site/app-export-1256.webp 1256w" sizes="(min-width: 1024px) 737px, calc(100vw - 48px)" width="1256" height="1365" loading="lazy" alt="The Export menu open over a handout: Print / PDF, PNG, Slides (PPTX), Word and Back up project.">
+        </div>
+      </div>
+    </div>
+    <div class="g2-row">
+      <h3 class="row-title">LaTeX papers and private files</h3>
+      <div class="grid cards">
+        <article class="card">
+          <div class="card-ui card-ui--code" aria-hidden="true"><span><i>\question</i>{11}{14}</span><span><i>\begin</i>{parts}</span><span class="in"><i>\item</i> <i>\qmarks</i>{3}Evaluate $\int_0^1 \frac{x}{\sqrt{2-x}}\,dx$</span><span><i>\end</i>{parts}</span></div>
+          <h4>Typeset exam papers in LaTeX</h4>
+          <p>Start from one of 13 school paper templates, replace the questions and compile on your Mac.</p>
+        </article>
+        <article class="card">
+          <div class="card-ui card-ui--saved" aria-hidden="true"><span class="cu-row"><span class="cu-dot"></span>Year 12 Extension 1</span><span class="cu-row"><span class="cu-dot"></span>Year 9 Science</span><span class="cu-mono">Saved on this Mac</span></div>
+          <h4>Keep projects on this Mac</h4>
+          <p>Documents, spaces and folders are saved locally. Editing and exports work offline.</p>
+        </article>
+        <article class="card">
+          <div class="card-ui card-ui--key" aria-hidden="true"><span class="cu-label">DeepSeek API key</span><span class="cu-field">•••••••••••••••••• <svg><use href="#i-lock"/></svg></span><span class="cu-mono">Stored encrypted</span></div>
+          <h4>Store your key encrypted</h4>
+          <p>Your DeepSeek key stays encrypted on the Mac and out of project files.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="questions" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 id="faq-title">Questions about Forma</h2>
+    <div class="faq">
+      <div><h3>Can I download Forma now?</h3><p>Forma 0.8 is an invite-only beta for Apple silicon Macs running macOS 13 or later. There’s no public download or online registration. Invited testers receive installation instructions separately.</p></div>
+      <div><h3>Where are my documents kept?</h3><p>On your Mac. Group them in folders for each class, on Home or in the editor’s sidebar. A deleted document waits 30 days in Recently deleted, so you can bring it back.</p></div>
+      <div><h3>Can I bring in what I already have?</h3><p>Yes. Open a Word file to keep working on it, or a PDF to edit its text in place. The assistant can also reformat a long PDF booklet.</p></div>
+      <div><h3>Do I need the assistant?</h3><p>No. Writing, saving, Slides, Draw, Study practice, LaTeX and every export work without it.</p></div>
+      <div><h3>What does the assistant cost?</h3><p>Requests go to your own DeepSeek account and may incur charges there. Forma shows the context before you send and the estimated cost after.</p></div>
+      <div><h3>Which subjects does Study cover?</h3><p>Mathematics Extension 1 and 2 in the private beta. Page, Slides and Draw work for any subject, and the starters include science and English.</p></div>
+      <div><h3>Is student work sent anywhere?</h3><p>Scans are read on your Mac. Text goes to DeepSeek only when you ask for marking, so check it and remove names first.</p></div>
+      <div><h3>What runs on this page?</h3><p>The screenshots are from the Forma app. The handout demos are <a href="examples.html">prepared examples</a> that play the same way every time; no AI runs here.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="closing" id="private-beta" aria-labelledby="close-title">
+  <img class="closing-photo" src="assets/site/vestrahorn-night-1200.webp" srcset="assets/site/vestrahorn-night-720.webp 720w, assets/site/vestrahorn-night-1200.webp 1200w, assets/site/vestrahorn-night-2400.webp 2400w" sizes="100vw" width="2400" height="1600" alt="" aria-hidden="true" loading="lazy">
+  <div class="wrap">
+    <div class="close-row">
+      <h2 id="close-title">Forma for Mac is in private beta</h2>
+      <p>Access is by invitation on Apple silicon Macs running macOS 13 or later. You can try the prepared examples without an invitation.</p>
+      <div class="btn-row"><a class="btn btn--primary btn--xl" href="examples.html">Explore prepared examples</a></div>
+    </div>
+    <div class="foot-row">
+      <a class="logo logo--foot" href="#top" aria-label="Forma, back to the top"><span class="logo-f" data-face="forma"></span><span class="logo-rest">orma</span></a>
+      <div class="foot-cols">
+        <div><h3>App</h3><a href="#create">Create</a><a href="#study">Study</a><a href="#mark">Mark</a><a href="#assistant">Assistant</a></div>
+        <div><h3>See more</h3><a href="examples.html">Prepared examples</a><a href="teacher-handout.html">Printable handout</a><a href="pricing.html">Proposed pricing</a></div>
+      </div>
+      <div class="legal">© 2026 Forma · <a href="licenses/asset-origins.json">Fonts and licences</a> · <details class="credits"><summary>Photographs via Unsplash</summary><span>The app’s backdrops adapt photographs by Renato Muolo, Zetong Li, Luca Micheli, KaLisa Veer, 高 长华 and Omer Nezih Gerek, used under the Unsplash License.</span></details></div>
+    </div>
+  </div>
+</footer>
+<noscript><style>.story,.try-board,.blow-story{display:none}</style><p class="noscript">The interactive examples need JavaScript. <a href="teacher-handout.html">Open the finished handout</a> or <a href="teacher-handout.html?rough=1">the original Word paste</a>.</p></noscript>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/launch-film.js"></script>
+</body>
+</html>

@@ -92,16 +92,26 @@ export function initBlowup() {
     let paths = '';
     if (lo > 0.01) {
       const sr = stage.getBoundingClientRect();
-      layers.forEach((L) => {
+      const boxes = layers.map((L) => {
         const r = L.anchor.getBoundingClientRect();
         const ax = r.left - sr.left, ay = r.top - sr.top + r.height / 2;
         const w = L.label.offsetWidth, h = L.label.offsetHeight;
         const left = ax - w - 36 > 8;
-        const lx = left ? ax - w - 36 : Math.min(area.w - w - 8, r.right - sr.left + 36);
-        L.label.style.transform = `translate(${lx.toFixed(1)}px,${(ay - h / 2).toFixed(1)}px)`;
-        const ex = left ? lx + w + 6 : lx - 6;
-        const tx = left ? ax : r.right - sr.left;
-        paths += `<path d="M${ex.toFixed(1)} ${ay.toFixed(1)}H${tx.toFixed(1)}"/><circle cx="${tx.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.5"/>`;
+        return { L, w, h, left, ay, x: left ? ax - w - 36 : Math.min(area.w - w - 8, r.right - sr.left + 36), y: ay - h / 2, tx: left ? ax : r.right - sr.left };
+      }).sort((a, b) => a.y - b.y);
+      // labels on the left share one edge, clear of the sheets, so they read as a legend
+      const edge = Math.min(...boxes.filter((b) => b.left).map((b) => b.x));
+      boxes.forEach((b) => { if (b.left) b.x = edge; });
+      // two anchors can land at almost the same height: those labels step apart by half the overlap each
+      for (let pass = 0; pass < 3; pass++) for (let i = 1; i < boxes.length; i++) for (let j = 0; j < i; j++) {
+        const a = boxes[j], b = boxes[i], over = a.y + a.h + 8 - b.y;
+        if (over > 0 && a.x < b.x + b.w + 8 && b.x < a.x + a.w + 8) { a.y -= over / 2; b.y += over / 2; }
+      }
+      boxes.forEach(({ L, w, h, left, ay, x, y, tx }) => {
+        L.label.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+        const ex = left ? x + w + 6 : x - 6, ly = y + h / 2;
+        // a short level stub out of the label, then straight to the anchor
+        paths += `<path d="M${ex.toFixed(1)} ${ly.toFixed(1)}h${left ? 10 : -10}L${tx.toFixed(1)} ${ay.toFixed(1)}"/><circle cx="${tx.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.5"/>`;
       });
     }
     leaders.innerHTML = paths;

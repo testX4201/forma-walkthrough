@@ -105,12 +105,16 @@ h2{font-size:clamp(36px,3.9vw,56px);line-height:1.04;max-width:16em}
 
 /* ---------- sections ---------- */
 main>section,.closing{position:relative;min-height:calc(var(--h,1) * 100svh);padding:var(--padt) 0 calc(var(--padb) + var(--bar))}
+/* the film's world behind the sections: one scene at a time, masked into two pools of its light, upper right and
+   lower left, so the copy on the left stays on the night ground (js/scrolly.js, tools/site-ambient.py) */
 .ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.ambient i{position:absolute;inset:-8%;background:center/cover no-repeat;opacity:0;transition:opacity 1.6s var(--ease-out);will-change:opacity}
-.ambient i.on{opacity:var(--glow,.28)}
+.ambient i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.8s var(--ease-out);will-change:opacity;
+  -webkit-mask-image:radial-gradient(90% 105% at 84% -4%,#000,rgb(0 0 0/.7) 30%,rgb(0 0 0/.24) 62%,transparent),radial-gradient(62% 70% at -2% 104%,rgb(0 0 0/.5),rgb(0 0 0/.2) 50%,transparent);
+  mask-image:radial-gradient(90% 105% at 84% -4%,#000,rgb(0 0 0/.7) 30%,rgb(0 0 0/.24) 62%,transparent),radial-gradient(62% 70% at -2% 104%,rgb(0 0 0/.5),rgb(0 0 0/.2) 50%,transparent)}
+.ambient i.on{opacity:var(--glow,.62)}
 main,.closing{position:relative;z-index:1}
-/* sections let the glow through; alternate ones carry a light veil of the second ground */
-main>section:nth-of-type(even){background:rgb(16 19 26/.55)}
+/* the first section after the film starts on plain ground, so the film's last frame hands over without an edge */
+#create::before{content:"";position:absolute;inset:0 0 auto;height:70svh;background:linear-gradient(var(--ground),rgb(11 13 18/0));pointer-events:none}
 .g2>.wrap>.g2-row:first-child{min-height:calc(100svh - var(--padt))}
 #files>.wrap>.g2-row:first-child{min-height:0}
 .g2>.wrap>.g2-row+.g2-row{padding-top:var(--padt)}
@@ -174,8 +178,10 @@ main>section:nth-of-type(even){background:rgb(16 19 26/.55)}
   .cine-cue{display:none}
   .cine-skip{left:50%;transform:translateX(-50%);bottom:24px}
 }
-/* still version: reduced motion or Save-Data. The hero sits over the desk frame, no pin. */
-.cine.is-still{height:100svh}
+/* still version: reduced motion or Save-Data. The hero sits over the first frame, no pin, and the tagline follows
+   it as an ordinary block, so the section is as tall as both */
+.cine.is-still{height:auto;background:var(--ground)}
+.cine.is-still .cine-stage{position:relative}
 .cine.is-still .cine-foot{display:none}
 
 /* the hero enters once on load */
@@ -197,7 +203,7 @@ main>section:nth-of-type(even){background:rgb(16 19 26/.55)}
 
 /* ---------- in the film: captions in the site's type, then the tagline over the dimmed last frame ---------- */
 .cine-cap{position:absolute;left:0;right:0;bottom:clamp(88px,12vh,128px);margin:0 auto;width:max-content;max-width:calc(100% - 2 * var(--gut));font:400 clamp(34px,3.9vw,60px)/1.1 var(--display);letter-spacing:-.005em;color:#fff;text-align:center;text-wrap:balance;text-shadow:0 0 48px rgb(20 8 0/.7),0 2px 18px rgb(20 8 0/.6),0 1px 2px rgb(0 0 0/.5);opacity:0;pointer-events:none}
-.cine-dim{position:absolute;inset:0;background:var(--ground);opacity:0;pointer-events:none}
+.cine-dim{position:absolute;inset:0;background:linear-gradient(rgb(11 13 18/var(--dim,.82)) 44%,var(--ground) 94%);opacity:0;pointer-events:none}
 .cine-tag{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(100% - 2 * var(--gut),1160px);margin:0;font:400 clamp(40px,5.8vw,92px)/1.04 var(--display);letter-spacing:-.015em;text-align:center;text-wrap:balance;opacity:0}
 .tw{color:rgb(238 241 246/.3);transition:color .5s var(--ease-out)}
 .tw.on{color:var(--ink)}
@@ -334,8 +340,18 @@ main>section:nth-of-type(even){background:rgb(16 19 26/.55)}
   .closing>.wrap{padding-top:32px;min-height:0}
 }
 .closing>.wrap{display:flex;flex-direction:column;justify-content:flex-end;gap:64px;min-height:calc(100svh - var(--padt) - var(--padb))}
+/* the night ground runs out into the sky, so the band opens without an edge */
+.closing::after{content:"";position:absolute;inset:0 0 auto;height:clamp(96px,22svh,220px);background:linear-gradient(var(--ground),rgb(11 13 18/.74) 22%,rgb(11 13 18/.4) 48%,rgb(11 13 18/.12) 76%,rgb(11 13 18/0));pointer-events:none}
 .close-row h2{font-size:clamp(44px,5.4vw,80px);max-width:12em}
-.close-row{max-width:min(520px,36vw)}
+.close-row{position:relative;max-width:min(520px,36vw)}
+/* the F's eyes, beside the copy on wide screens, above it on tablets and in the middle of the picture on phones */
+.sky-eyes{position:absolute;left:calc(100% + clamp(64px,12vw,230px));top:clamp(4px,2vw,32px);width:clamp(104px,10.4vw,168px);--eye:#f6f7f9;filter:drop-shadow(0 6px 18px rgb(0 24 80/.28));pointer-events:none}
+.sky-eyes .face{width:100%;height:auto}
+@media (max-width:1023px){.sky-eyes{left:auto;right:6%;top:auto;bottom:calc(100% + 40px)}}
+@media (max-width:639px){
+  .closing::after{height:14svh}
+  .sky-eyes{left:50%;right:auto;bottom:calc(100% + 32px + 22svh);translate:-50% 50%}
+}
 .close-row h2{max-width:8.5em;color:#fff;text-shadow:0 2px 30px rgb(0 20 70/.35)}
 @media (max-width:1023px){.close-row{max-width:none}}
 .close-row p{margin-top:16px;font-size:clamp(17px,1.4vw,20px);color:rgb(255 255 255/.92);text-shadow:0 1px 16px rgb(0 20 70/.4)}

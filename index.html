@@ -334,10 +334,12 @@
 </main>
 
 <footer class="closing" id="private-beta" aria-labelledby="close-title">
-  <!-- the launch film's last scene: the F's eyes in the sky -->
+  <!-- the launch film's last scene: the F's eyes open in a clear sky. The sky is the film's frame with the eyes painted
+       out (tools/site-sky.py); the eyes are the page's own, so they blink and follow the pointer like the F's (js/faces.js) -->
   <img class="closing-photo" src="assets/site/film-sky-1920.webp" srcset="assets/site/film-sky-960.webp 960w, assets/site/film-sky-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" aria-hidden="true" loading="lazy">
   <div class="wrap">
     <div class="close-row">
+      <span class="sky-eyes" data-track="big" aria-hidden="true"><svg class="face" viewBox="22 12 33 26" focusable="false"><g class="eyes"><rect class="eye" x="26.2" y="15.5" width="8.6" height="19" rx="4.3"/><rect class="eye" x="42.2" y="15.5" width="8.6" height="19" rx="4.3"/></g></svg></span>
       <h2 id="close-title">Forma for Mac is in private beta</h2>
       <p>Access is by invitation on Apple silicon Macs running macOS 13 or later. You can try the prepared examples without an invitation.</p>
       <div class="btn-row"><a class="btn btn--light btn--xl" href="examples.html">Explore prepared examples</a></div>

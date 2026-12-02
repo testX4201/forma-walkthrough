@@ -71,7 +71,8 @@ tabs.forEach((t, k) => t.addEventListener('click', () => {
 
 /* ---------- the film's world behind the sections ---------- */
 // each section glows with one of the film's scenes; two layers crossfade (opacity only, so reduced motion keeps it)
-const SCENE = { create: 'desk', layers: 'tunnel', film: 'panels', try: 'tunnel', assistant: 'desk', study: 'globe', mark: 'panels', files: 'house', questions: 'globe' };
+const SCENE = { create: 'desk', layers: 'tunnel', film: 'portal', try: 'tunnel', assistant: 'desk', study: 'globe', mark: 'portal', files: 'coast', questions: 'globe' };
+const sceneURL = name => `assets/site/ambient/${name}.webp`;
 const glow = [...document.querySelectorAll('.ambient i')];
 let glowOn = 0, scene = '';
 function setScene(name) {
@@ -79,7 +80,7 @@ function setScene(name) {
   scene = name;
   if (!name) { glow.forEach(g => g.classList.remove('on')); return; }
   glowOn = 1 - glowOn;
-  glow[glowOn].style.backgroundImage = `url(assets/site/ambient/${name}.webp)`;
+  glow[glowOn].style.backgroundImage = `url(${sceneURL(name)})`;
   glow[glowOn].classList.add('on');
   glow[1 - glowOn].classList.remove('on');
 }
@@ -90,6 +91,8 @@ const sio = new IntersectionObserver(es => {
   setScene(id ? SCENE[id] : '');
 }, { rootMargin: '-40% 0px -40% 0px' });
 Object.keys(SCENE).forEach(id => { const el = document.getElementById(id); if (el) sio.observe(el); });
+// the five scenes are about 1 KB each: fetch them once the page has loaded, so a crossfade never waits on one
+addEventListener('load', () => new Set(Object.values(SCENE)).forEach(name => { new Image().src = sceneURL(name); }), { once: true });
 
 /* ---------- the floating F only from the questions down (phones: the closing band), where it never sits on a screenshot ---------- */
 const helperZone = new Set();

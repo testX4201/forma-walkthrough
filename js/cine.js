@@ -5,10 +5,11 @@
    Phases of the pinned stage:
      headline   the first frame under a scrim; the headline lifts away as the camera moves in
      film       the frames, with extra scroll where the film's typed line is complete so it can be read
-     tagline    the last frame dims and the tagline lights one word at a time over it (taste skill B11)
+     tagline    the last frame dims, running out to plain ground at its foot so the page can take over without an
+                edge, and the tagline lights one word at a time over it (taste skill B11)
    Frames load progressively: the first, then every 32nd, 16th … so any scroll position has a near frame at once.
    Portrait phones see the tunnel at about half its width over a soft copy of itself (its typed line stays whole),
-   and the portal pushes in to fill the screen for the rest.
+   its top and bottom fading into that copy, and the portal pushes in to fill the screen for the rest.
    "Watch the launch film" opens the whole film, with sound and captions, full screen.
    Reduced motion and Save-Data get one still frame, no pinning and no sequence download.
    Also here: sections rising into place once. One scroll listener, rAF throttled. */
@@ -124,6 +125,10 @@ const tiny = tinyCanvas.getContext('2d');
 const smallCanvas = Object.assign(document.createElement('canvas'), { width: 128, height: 72 });
 const small = smallCanvas.getContext('2d');
 small.imageSmoothingQuality = 'high';
+// the sharp frame for the portrait fill, so its top and bottom can fade into the soft copy instead of ending on a line
+const bandCanvas = document.createElement('canvas');
+const band = bandCanvas.getContext('2d');
+const FEATHER = [[0, 0], [0.3, 0.22], [0.65, 0.74], [1, 1]];   // an eased ramp: [how far into the fade, how opaque]
 function draw(i) {
   const img = nearest(i);
   if (!img) return;
@@ -138,8 +143,16 @@ function draw(i) {
     small.drawImage(tinyCanvas, 0, 0, 128, 72);
     ctx.drawImage(smallCanvas, (W - iw * cover) / 2, (H - ih * cover) / 2, iw * cover, ih * cover);
     ctx.fillStyle = 'rgb(6 8 12 / .22)'; ctx.fillRect(0, 0, W, H);
-  }
-  ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+    const bw = Math.min(W, Math.ceil(w)), bh = Math.ceil(h), f = 0.16;
+    if (bandCanvas.width !== bw || bandCanvas.height !== bh) { bandCanvas.width = bw; bandCanvas.height = bh; }
+    band.globalCompositeOperation = 'copy';
+    band.drawImage(img, (bw - w) / 2, 0, w, h);
+    const fade = band.createLinearGradient(0, 0, 0, bh);
+    for (const [at, a] of FEATHER) { fade.addColorStop(at * f, `rgb(0 0 0 / ${a})`); fade.addColorStop(1 - at * f, `rgb(0 0 0 / ${a})`); }
+    band.globalCompositeOperation = 'destination-in';
+    band.fillStyle = fade; band.fillRect(0, 0, bw, bh);
+    ctx.drawImage(bandCanvas, (W - bw) / 2, (H - h) / 2);
+  } else ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
   if (!cine.classList.contains('is-live')) { cine.classList.add('is-live'); canvas.style.opacity = '1'; }
 }
 function progress() { return clamp(-cine.getBoundingClientRect().top / L); }
@@ -170,7 +183,8 @@ function paint() {
 
   // tagline: the last frame dims to the page's ground and the words light in reading order
   const t = clamp((p - P_FILM) / (1 - P_FILM));
-  dim.style.opacity = (0.82 * smooth(clamp(t / 0.25)) + 0.12 * smooth(clamp((t - 0.85) / 0.15))).toFixed(3);
+  dim.style.opacity = smooth(clamp(t / 0.25)).toFixed(3);
+  dim.style.setProperty('--dim', (0.82 + 0.12 * smooth(clamp((t - 0.85) / 0.15))).toFixed(3));
   tag.style.opacity = smooth(clamp(t / 0.2)).toFixed(3);
   tag.style.transform = `translateY(${(24 * (1 - smooth(clamp(t / 0.25)))).toFixed(1)}px)`;
   const k = Math.round(clamp((t - 0.12) / 0.72) * tagWords.length);

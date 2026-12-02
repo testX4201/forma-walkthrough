@@ -412,7 +412,6 @@ export async function initStory() {
     target = clamp(s / pps, 0, DUR);
   }
   function frame(now) {
-    if (!running) return;
     const dt = Math.min(0.1, (now - lastNow) / 1000);
     lastNow = now;
     if (playing) {

@@ -49,10 +49,17 @@ export function initBlowup() {
     Object.assign(sel.style, { left: `${row.offsetLeft - 10}px`, top: `${row.offsetTop - 10}px`, width: '270px', height: '222px' });
   };
 
-  let area = { w: 1, h: 1 }, vh = innerHeight, narrow = false;
+  let area = { w: 1, h: 1 }, vh = innerHeight, narrow = false, wide = false;
+  // Wide screens: the heading sits in the stage's left half and the flat page on the right, so the stage is full;
+  // the heading steps aside while the layers are apart and their labels need the room.
+  const head = story.parentElement.querySelector(':scope > .wrap');
   function layout() {
     vh = innerHeight;
     narrow = innerWidth < 900;
+    wide = innerWidth >= 1100 && innerHeight >= 640 && !reduced.matches;
+    head.classList.toggle('blow-head', wide);
+    if (wide && head.parentElement !== stage) stage.prepend(head);
+    if (!wide && head.parentElement === stage) story.before(head);
     area = { w: stage.clientWidth, h: stage.clientHeight };
     story.style.height = `${snapToScreens(story, reduced.matches ? vh : vh * 2.55)}px`;
     placeSel();
@@ -64,10 +71,11 @@ export function initBlowup() {
     const top = narrow ? 70 : 96, bottom = narrow ? 150 : 120;
     const fit = Math.min((area.w - 40) / 794, (area.h - top - bottom) / 1123);
     const s = fit * mix(1, narrow ? 0.62 : 0.7, e);
-    const cx = area.w / 2 + (narrow ? 0 : 90) * e, cy = top + (area.h - top - bottom) / 2 - 34 * e;
+    const cx = mix(wide ? area.w * 0.68 : area.w / 2, area.w / 2 + (narrow ? 0 : 90), wide ? ease.inOut(seg(p, 0.06, 0.3)) * (1 - ease.inOut(seg(p, 0.76, 0.94))) : e), cy = top + (area.h - top - bottom) / 2 - 34 * e;
     plane.style.transform = `translate(${(cx - 397 * s).toFixed(1)}px,${(cy - 561.5 * s).toFixed(1)}px) scale(${s.toFixed(4)})`;
     tilt.style.transform = e > 0.001 ? `rotateX(${(54 * e).toFixed(2)}deg) rotateZ(${(-34 * e).toFixed(2)}deg)` : 'none';
     stage.style.setProperty('--e', e.toFixed(3));
+    if (wide) head.style.opacity = (1 - seg(p, 0.06, 0.18) + seg(p, 0.8, 0.92)).toFixed(3);
     const gap = narrow ? 250 : 300;
     const f = seg(p, 0.4, 0.46) * (1 - seg(p, 0.62, 0.68));
     layers.forEach((L, i) => {

@@ -26,28 +26,13 @@ export const HELPERS = {
   quiz: { name: 'Quiz Writer', shape: 'bubble', color: '#ffd23f' }
 };
 
-export function faceSVG(shape = 'forma', { outline = false, cls = '', state = 'idle', selectedBlocks = 0, expressive = false } = {}) {
+export function faceSVG(shape = 'forma', { outline = false, cls = '', state = 'idle', selectedBlocks = 0 } = {}) {
   const s = SHAPES[shape] || SHAPES.forma;
   const body = s.circle ? '<circle cx="50" cy="50" r="40"/>' : `<path d="${s.d}"/>`;
   const eyes = s.eyes
     .map(([x, y]) => `<rect class="eye" x="${x - s.ew / 2}" y="${y - s.eh / 2}" width="${s.ew}" height="${s.eh}" rx="${s.ew / 2}"/>`)
     .join('');
   const isForma = s === SHAPES.forma;
-  if (expressive && !isForma) {
-    const moodEyes = s.eyes.map(([x, y]) => {
-      const halfWidth = s.ew * .5, top = y - s.eh * .3, base = y + s.eh * .2;
-      const arc = `M${(x - halfWidth).toFixed(2)} ${base.toFixed(2)}Q${x.toFixed(2)} ${(top - s.eh * .42).toFixed(2)} ${(x + halfWidth).toFixed(2)} ${base.toFixed(2)}`;
-      return `<g class="eye-wrap"><rect class="eye" x="${x - s.ew / 2}" y="${y - s.eh / 2}" width="${s.ew}" height="${s.eh}" rx="${s.ew / 2}"/><path class="eye-happy" d="${arc}" stroke-width="${(s.ew * .6).toFixed(2)}"/></g>`;
-    }).join('');
-    const [vx, vy, vw, vh] = s.vb.split(' ').map(Number);
-    const star = (cx, cy, radius, index) => {
-      const control = radius * .18;
-      const d = `M0 ${(-radius).toFixed(2)}C${control.toFixed(2)} ${(-control).toFixed(2)} ${control.toFixed(2)} ${(-control).toFixed(2)} ${radius.toFixed(2)} 0C${control.toFixed(2)} ${control.toFixed(2)} ${control.toFixed(2)} ${control.toFixed(2)} 0 ${radius.toFixed(2)}C${(-control).toFixed(2)} ${control.toFixed(2)} ${(-control).toFixed(2)} ${control.toFixed(2)} ${(-radius).toFixed(2)} 0C${(-control).toFixed(2)} ${(-control).toFixed(2)} ${(-control).toFixed(2)} ${(-control).toFixed(2)} 0 ${(-radius).toFixed(2)}Z`;
-      return `<g class="sparkle s${index}" transform="translate(${cx.toFixed(2)} ${cy.toFixed(2)})"><path class="spark" d="${d}"/></g>`;
-    };
-    const sparkles = `<g class="sparkles">${star(vx + vw * .02, vy + vh * .66, vw * .075, 1)}${star(vx + vw, vy + vh * .42, vw * .055, 2)}${star(vx + vw * .9, vy + vh * .02, vw * .04, 3)}</g>`;
-    return `<svg class="face face-${shape}${s.round === false ? ' no-round' : ''} is-expressive" viewBox="${s.vb}" data-state="idle" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g class="motion"><g class="body">${body}</g><g class="gaze"><g class="eyes mood">${moodEyes}</g></g></g>${sparkles}</svg>`;
-  }
   const presence = PRESENCE_STATES.has(state) ? state : 'idle';
   // is-living-orb remains a compatibility hook for the React presence bridge.
   const presenceAttrs = isForma ? ` data-presence-state="${presence}" data-selected-blocks="${selectedCount(selectedBlocks)}"` : '';

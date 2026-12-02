@@ -18,7 +18,7 @@
 
 .ph-form input{font:inherit;font-size:12px}.ph-form button{width:38px;height:38px}.ph-topics button{min-height:34px}.ph-close{width:34px;height:34px}.ph-demo-label{font-size:11px}.ph-demo{background:rgba(35,37,41,.76);-webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%)}
 
-.walkthrough-cursor.cursor,.walkthrough-ripple.ripple{position:fixed;z-index:80;pointer-events:none}
+.walkthrough-cursor,.walkthrough-ripple{position:fixed;z-index:80;pointer-events:none}
 
 /* The walkthrough has its own stationary composer, with no travelling pet. */
 .page-helper[hidden],.walkthrough-composer[hidden]{display:none!important}

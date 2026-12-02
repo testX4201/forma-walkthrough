@@ -2,25 +2,16 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0d12"><meta name="color-scheme" content="dark">
-<title>Join the waitlist — Forma</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="css/account.css">
+<meta name="robots" content="noindex">
+<!-- Forma's private beta is by invitation, so there is no waitlist; old links to this page go to the private-beta section. -->
+<meta http-equiv="refresh" content="0; url=index.html#private-beta">
+<link rel="canonical" href="index.html#private-beta">
+<title>Forma private beta</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="css/account.css">
 </head>
 <body class="signup-page">
-<a class="skip" href="#main">Skip to content</a>
-<header class="account-nav"><a class="account-logo" href="index.html" aria-label="Forma home"><span data-logo></span><span>orma</span></a><nav aria-label="Main navigation"><a href="pricing.html">Proposed pricing</a><a href="index.html">Back to Forma</a></nav></header>
 <main id="main" class="signup-main">
-  <div class="signup-heading"><div class="signup-mark" data-mark aria-hidden="true"></div><h1>Join the waitlist</h1><p>This is a preview of the waitlist. Requests are saved locally; no email is sent.</p></div>
-  <form id="waitlist-form" novalidate>
-    <label for="waitlist-email">Email address <span>Required</span></label><input id="waitlist-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@school.edu.au" required>
-    <label for="waitlist-name">Name <span>Optional</span></label><input id="waitlist-name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Your name">
-    <label for="waitlist-role">Your role <span>Optional</span></label><select id="waitlist-role" name="role"><option value="">Select a role</option><option value="teacher">Teacher</option><option value="tutor">Tutor</option><option value="school leader">School leader</option><option value="other">Other</option></select>
-    <label class="consent-row" for="waitlist-consent"><input type="checkbox" id="waitlist-consent" required><span>Email me about early access to Forma.</span></label>
-    <p id="waitlist-error" class="form-error" role="alert" tabindex="-1" hidden></p>
-    <button id="waitlist-submit" class="primary-button" type="submit">Join the waitlist</button>
-    <p class="form-note">Local preview: this request is saved on this computer. No email is sent and no subscription is created.</p>
-  </form>
-  <div id="waitlist-success" class="form-success" role="status" tabindex="-1" hidden><h2>Request saved locally.</h2><p>Your request was saved to this local preview. No email was sent and no live account or subscription was created.</p><a href="index.html">Back to Forma</a></div>
+  <div class="signup-heading"><h1>Forma for Mac is in private beta</h1><p>Access is by invitation on Apple silicon Macs running macOS 13 or later. <a href="index.html#private-beta">Read about the private beta</a>.</p></div>
 </main>
-<footer class="account-footer"><span>Forma · a teaching studio concept</span><a href="pricing.html">Proposed pricing</a></footer>
-<script type="module">import { faceSVG } from './js/faces.js'; document.querySelectorAll('[data-logo], [data-mark]').forEach(el => { el.innerHTML = faceSVG('forma'); });</script>
-<script type="module" src="js/signup.js"></script>
-</body></html>
+<script>location.replace('index.html#private-beta');</script>
+</body>
+</html>

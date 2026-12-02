@@ -10,7 +10,7 @@
 <meta property="og:title" content="Forma: the Mac app for teaching materials">
 <meta property="og:description" content="Worksheets, exam papers, diagrams and slides on A4 pages, with past-paper practice and rubric marking, saved on your Mac.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/site/app-home-1440.webp">
+<meta property="og:image" content="assets/site/film-poster-1440.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0d12">
 <meta name="color-scheme" content="dark">
@@ -18,7 +18,7 @@
 <link rel="icon" href="favicon.svg">
 <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/glacial-indifference/GlacialIndifference-Regular.otf" as="font" type="font/otf" crossorigin>
-<link rel="preload" as="image" href="assets/site/app-home-1440.webp" imagesrcset="assets/site/app-home-1440.webp 1440w, assets/site/app-home-2880.webp 2880w" imagesizes="(min-width: 1440px) 1280px, calc(100vw - 48px)">
+<link rel="preload" as="image" href="assets/site/cine/c0001.webp" fetchpriority="high">
 <link rel="stylesheet" href="css/doc.css">
 <link rel="stylesheet" href="css/handouts.css">
 <link rel="stylesheet" href="css/resources.css">
@@ -58,24 +58,46 @@
   </div>
 </header>
 
+<!-- the film's world, carried on behind the sections as a soft glow of its scenes (js/scrolly.js) -->
+<div class="ambient" aria-hidden="true"><i></i><i></i></div>
 <main id="top">
-<!-- Hero: centred, product window in a lit frame. Screenshots are the real app (dist/workspace.html), captured 19 Nov 2026. -->
-<section class="hero" aria-labelledby="hero-title" data-enter>
-  <div class="wrap hero-text">
-    <p class="hero-pill"><span class="dot" aria-hidden="true"></span>Private beta for Apple silicon Macs, M1 or newer</p>
-    <h1 id="hero-title">The Mac app for teaching materials</h1>
-    <p class="hero-lead">Make worksheets, exam papers, diagrams and slides on real A4 pages, then practise past HSC questions and mark student work in the same app. Files stay on your Mac.</p>
-    <div class="btn-row">
-      <a class="btn btn--primary" href="#private-beta">About the private beta</a>
-      <a class="btn btn--secondary" href="#film"><span data-launch-film-label>Watch a worksheet change</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
+<!-- Hero: the launch film's opening, scrubbed by scroll (js/cine.js). 366 frames of the v10 film, 2.2 s to 14.4 s:
+     the paper tunnel, the glass portal, the desk, out over the house and up to Australia. -->
+<section class="cine" aria-labelledby="hero-title" data-cine>
+  <div class="cine-stage">
+    <img class="cine-poster" src="assets/site/cine/c0001.webp" width="1280" height="720" alt="" aria-hidden="true" fetchpriority="high">
+    <canvas class="cine-canvas" aria-hidden="true"></canvas>
+    <div class="cine-scrim" aria-hidden="true"></div>
+    <div class="cine-hero wrap" data-enter>
+      <p class="hero-pill"><span class="dot" aria-hidden="true"></span>Private beta for Apple silicon Macs, M1 or newer</p>
+      <h1 id="hero-title">The Mac app for<br> teaching materials</h1>
+      <p class="hero-lead">Worksheets, exam papers, diagrams and slides on real A4 pages, with past HSC practice and rubric marking in the same app. Files stay on your Mac.</p>
+      <div class="btn-row">
+        <button class="btn btn--primary" type="button" data-film-play><svg aria-hidden="true"><use href="#i-play"/></svg>Watch the launch film</button>
+        <a class="btn btn--glass" href="#private-beta">About the private beta</a>
+      </div>
     </div>
-    <div class="hero-frame">
-      <picture>
-        <img src="assets/site/app-home-1440.webp" srcset="assets/site/app-home-1440.webp 1440w, assets/site/app-home-2880.webp 2880w" sizes="(min-width: 1440px) 1280px, calc(100vw - 48px)" width="1440" height="900" alt="Forma’s Home screen at night with its folders open: Recent, Templates and LaTeX papers above three project spaces, which are also listed in the sidebar." fetchpriority="high">
-      </picture>
+    <p class="cine-line" data-frames="2 21" aria-hidden="true">You planned a brilliant lesson.</p>
+    <p class="cine-cap" data-frames="112 204" aria-hidden="true">So it starts at the desk.</p>
+    <p class="cine-cap" data-frames="322 366" aria-hidden="true">Forma. Uniting teachers across Australia.</p>
+    <div class="cine-dim" aria-hidden="true"></div>
+    <!-- after the film, over its last frame: lit one word at a time (taste skill B11) -->
+    <p class="wrap cine-tag" data-tagline>Every lesson needs its paper. Forma makes it: worksheets, exam papers, slides and figures on real A4, ready to print and saved on your&nbsp;Mac.</p>
+    <div class="cine-foot" aria-hidden="true">
+      <span class="cine-cue">Scroll to step inside</span>
+      <span class="cine-bar"><i></i></span>
     </div>
+    <a class="cine-skip" href="#create">Skip the intro<svg aria-hidden="true"><use href="#i-down"/></svg></a>
   </div>
 </section>
+
+<dialog class="film-dialog" aria-label="Forma launch film">
+  <button class="film-close" type="button" aria-label="Close the film"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  <video controls playsinline preload="none" poster="assets/site/film-poster-1440.webp">
+    <source src="assets/site/forma-launch.mp4" type="video/mp4">
+    <track src="assets/site/forma-launch.vtt" kind="captions" srclang="en" label="English" default>
+  </video>
+</dialog>
 
 <section class="section" id="create" aria-labelledby="create-title">
   <div class="wrap">
@@ -135,18 +157,6 @@
 
 <section class="section moment" id="film" aria-labelledby="watch-title" data-moment>
   <div class="wrap">
-    <template id="launch-film-template">
-      <div class="launch-film">
-        <h2>Watch the Forma launch film</h2>
-        <div class="frame">
-          <video controls playsinline preload="none" poster="assets/site/app-editor-1440.webp" aria-label="Forma launch film">
-            <source src="assets/site/forma-launch.mp4" type="video/mp4">
-            <track src="assets/site/forma-launch.vtt" kind="captions" srclang="en" label="English">
-          </video>
-        </div>
-      </div>
-    </template>
-    <p class="sr-only" role="status" data-launch-film-status></p>
     <div id="watch">
       <h2 id="watch-title">A Word worksheet, rebuilt for A4</h2>
       <p class="intro">Scroll, or press Play, to follow one prepared edit from a table pasted out of Word to a page that prints on one side of A4.</p>
@@ -218,17 +228,16 @@
   <div class="wrap">
     <h2 id="assistant-title">Edits from the assistant wait for you</h2>
     <p class="intro">The assistant is optional and runs on your own DeepSeek account, which may charge for requests.</p>
-    <div class="grid split">
-      <ul class="split-text rows">
+    <div class="showcase">
+      <div class="frame showcase-frame">
+        <img src="assets/site/app-page-1440.webp" srcset="assets/site/app-page-1440.webp 1440w, assets/site/app-page-2880.webp 2880w" sizes="(min-width: 1440px) 1280px, calc(100vw - 48px)" width="1440" height="900" loading="lazy" alt="The assistant panel open beside a handout: “What should change?”, a Connect DeepSeek button, three suggested edits, and a composer set to Edit that shows it will send the whole page.">
+      </div>
+      <ul class="feature-strip">
         <li><b>Edit or Ask</b><span>Edit proposes changes you accept or reject. Ask only answers, and can draw on 117 NESA syllabuses.</span></li>
         <li><b>See what it sends</b><span>Before you send, the composer shows the context size and what goes with it, such as the whole page.</span></li>
         <li><b>Usage per project</b><span>Each project keeps its requests and estimated cost. Stop ends a reply at once.</span></li>
         <li><b>Pictures</b><span>Attach up to three photos, page images or original PDF pages to a request.</span></li>
-        
       </ul>
-      <div class="split-visual frame">
-        <img src="assets/site/app-page-1440.webp" srcset="assets/site/app-page-1440.webp 1440w, assets/site/app-page-2880.webp 2880w" sizes="(min-width: 1024px) 737px, calc(100vw - 48px)" width="1440" height="900" loading="lazy" alt="The assistant panel open beside a handout: “What should change?”, a Connect DeepSeek button, three suggested edits, and a composer set to Edit that shows it will send the whole page.">
-      </div>
     </div>
   </div>
 </section>
@@ -236,8 +245,13 @@
 <section class="section" id="study" aria-labelledby="study-title">
   <div class="wrap">
     <h2 id="study-title">Practice from 787 HSC maths papers</h2>
-    <p class="intro">Study holds 9,592 questions from past HSC and school trial papers for Mathematics Extension 1 and 2, from 1994 to 2026.</p>
-    <div class="grid split">
+    <p class="intro">Past HSC and school trial papers for Mathematics Extension 1 and 2, ready to practise by topic or sit as a timed trial.</p>
+    <dl class="stats">
+      <div><dt>Papers</dt><dd>787</dd></div>
+      <div><dt>Questions</dt><dd>9,592</dd></div>
+      <div><dt>Years</dt><dd>1994 to 2026</dd></div>
+    </dl>
+    <div class="grid split split--flip">
       <dl class="split-text facts">
         <div><dt>Topics</dt><dd>Practise one topic, or every topic, by question length and syllabus year.</dd></div>
         <div><dt>Trial papers</dt><dd>Set a mock exam with its own working time and countdown, then review it.</dd></div>
@@ -254,37 +268,30 @@
   <div class="wrap">
     <h2 id="mark-title">Marking against your own rubric</h2>
     <p class="intro">Add the task and your criteria, bring in submissions, then confirm every suggested mark yourself. Scan reading and suggested marks are experimental.</p>
-    <div class="grid split">
-      <ol class="split-text rows steps">
-        <li><b>Task and rubric</b><span>Paste the task, attach your rubric or draft one, then approve it.</span></li>
-        <li><b>Submissions</b><span>Upload scans or documents. Forma reads scans on your Mac, and you check each transcription.</span></li>
-        <li><b>Review marks</b><span>Suggested marks for each criterion stay editable until you confirm them.</span></li>
-      </ol>
-      <div class="split-visual frame">
-        <img src="assets/site/app-mark-1440.webp" srcset="assets/site/app-mark-1440.webp 1440w, assets/site/app-mark-2880.webp 2880w" sizes="(min-width: 1024px) 737px, calc(100vw - 48px)" width="1440" height="900" loading="lazy" alt="An assessment called Calculus: rates of change, with the task on the left and a three-criterion, six-mark rubric ready to approve on the right.">
-      </div>
+    <ol class="timeline">
+      <li><span class="tl-n" aria-hidden="true">1</span><b>Task and rubric</b><span>Paste the task, attach your rubric or draft one, then approve it.</span></li>
+      <li><span class="tl-n" aria-hidden="true">2</span><b>Submissions</b><span>Upload scans or documents. Forma reads scans on your Mac, and you check each transcription.</span></li>
+      <li><span class="tl-n" aria-hidden="true">3</span><b>Review marks</b><span>Suggested marks for each criterion stay editable until you confirm them.</span></li>
+    </ol>
+    <div class="frame showcase-frame">
+      <img src="assets/site/app-mark-1440.webp" srcset="assets/site/app-mark-1440.webp 1440w, assets/site/app-mark-2880.webp 2880w" sizes="(min-width: 1440px) 1280px, calc(100vw - 48px)" width="1440" height="900" loading="lazy" alt="An assessment called Calculus: rates of change, with the task on the left and a three-criterion, six-mark rubric ready to approve on the right.">
     </div>
   </div>
 </section>
 
-<section class="section g2" id="files" aria-labelledby="files-title" style="--h: 2">
+<section class="section g2" id="files" aria-labelledby="files-title">
   <div class="wrap">
     <div class="g2-row">
       <h2 id="files-title">Exports for print, Word and PowerPoint</h2>
       <p class="intro">Every document prints on A4 and leaves in the format your faculty already uses.</p>
-      <div class="grid split">
-        <ul class="split-text rows formats">
-          <li><b>Print and PDF</b><span>Pages break where they break on screen.</span></li>
-          <li><b>Word</b><span>Export .docx, or import one to keep working on it.</span></li>
-          <li><b>PowerPoint</b><span>Export the Slides view as .pptx, or import a deck.</span></li>
-          <li><b>PNG</b><span>One image per page, for a slide or a learning platform.</span></li>
-          <li><b>PDF import</b><span>Open a PDF and edit its text in place, or have the assistant reformat a booklet.</span></li>
-          <li><b>Project backup</b><span>The whole project as one file you can open again.</span></li>
-        </ul>
-        <div class="split-visual frame frame--crop frame--top">
-          <img src="assets/site/app-export-628.webp" srcset="assets/site/app-export-628.webp 628w, assets/site/app-export-1256.webp 1256w" sizes="(min-width: 1024px) 737px, calc(100vw - 48px)" width="1256" height="1365" loading="lazy" alt="The Export menu open over a handout: Print / PDF, PNG, Slides (PPTX), Word and Back up project.">
-        </div>
-      </div>
+      <ul class="formats-grid">
+        <li><b>Print and PDF</b><span>Pages break where they break on screen.</span></li>
+        <li><b>Word</b><span>Export .docx, or import one to keep working on it.</span></li>
+        <li><b>PowerPoint</b><span>Export the Slides view as .pptx, or import a deck.</span></li>
+        <li><b>PNG</b><span>One image per page, for a slide or a learning platform.</span></li>
+        <li><b>PDF import</b><span>Open a PDF and edit its text in place, or have the assistant reformat a booklet.</span></li>
+        <li><b>Project backup</b><span>The whole project as one file you can open again.</span></li>
+      </ul>
     </div>
     <div class="g2-row">
       <h3 class="row-title">LaTeX papers and private files</h3>
@@ -327,12 +334,13 @@
 </main>
 
 <footer class="closing" id="private-beta" aria-labelledby="close-title">
-  <img class="closing-photo" src="assets/site/vestrahorn-night-1200.webp" srcset="assets/site/vestrahorn-night-720.webp 720w, assets/site/vestrahorn-night-1200.webp 1200w, assets/site/vestrahorn-night-2400.webp 2400w" sizes="100vw" width="2400" height="1600" alt="" aria-hidden="true" loading="lazy">
+  <!-- the launch film's last scene: the F's eyes in the sky -->
+  <img class="closing-photo" src="assets/site/film-sky-1920.webp" srcset="assets/site/film-sky-960.webp 960w, assets/site/film-sky-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" aria-hidden="true" loading="lazy">
   <div class="wrap">
     <div class="close-row">
       <h2 id="close-title">Forma for Mac is in private beta</h2>
       <p>Access is by invitation on Apple silicon Macs running macOS 13 or later. You can try the prepared examples without an invitation.</p>
-      <div class="btn-row"><a class="btn btn--primary btn--xl" href="examples.html">Explore prepared examples</a></div>
+      <div class="btn-row"><a class="btn btn--light btn--xl" href="examples.html">Explore prepared examples</a></div>
     </div>
     <div class="foot-row">
       <a class="logo logo--foot" href="#top" aria-label="Forma, back to the top"><span class="logo-f" data-face="forma"></span><span class="logo-rest">orma</span></a>
@@ -346,6 +354,7 @@
 </footer>
 <noscript><style>.story,.try-board,.blow-story{display:none}</style><p class="noscript">The interactive examples need JavaScript. <a href="teacher-handout.html">Open the finished handout</a> or <a href="teacher-handout.html?rough=1">the original Word paste</a>.</p></noscript>
 <script type="module" src="js/main.js"></script>
-<script type="module" src="js/launch-film.js"></script>
+<script type="module" src="js/cine.js"></script>
+<script type="module" src="js/scrolly.js"></script>
 </body>
 </html>

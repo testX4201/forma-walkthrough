@@ -153,7 +153,9 @@ main,.closing{position:relative;z-index:1}
 /* a flat scrim behind the headline; it lifts as the camera moves in */
 /* darkest behind the headline, lighter at the edges, so the tunnel keeps its colour */
 .cine-scrim{position:absolute;inset:0;background:radial-gradient(ellipse 58% 60% at 50% 54%,rgb(6 8 12/.7),rgb(6 8 12/.5) 55%,rgb(6 8 12/.18) 100%);pointer-events:none}
-.cine-hero{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:var(--nav);will-change:opacity,transform}
+.cine-hero{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:var(--nav);will-change:opacity,transform;pointer-events:none}
+/* the wrapper covers the stage, so only its contents take the pointer; otherwise it sits on "Skip the intro" */
+.cine-hero>*{pointer-events:auto}
 .cine-hero h1{margin-top:24px;max-width:760px;font-size:clamp(52px,7.2vw,112px);line-height:.98;background:linear-gradient(90deg,#fff 0%,#fff 40%,#c4c4c4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 .cine-hero .hero-lead{margin-top:24px;max-width:640px;font-size:clamp(16px,1.4vw,20px);line-height:1.5;color:rgb(238 241 246/.86);text-wrap:balance}
 .cine-hero .btn-row{justify-content:center;margin-top:32px}
@@ -204,10 +206,17 @@ main,.closing{position:relative;z-index:1}
 /* ---------- in the film: captions in the site's type, then the tagline over the dimmed last frame ---------- */
 .cine-cap{position:absolute;left:0;right:0;bottom:clamp(88px,12vh,128px);margin:0 auto;width:max-content;max-width:calc(100% - 2 * var(--gut));font:400 clamp(34px,3.9vw,60px)/1.1 var(--display);letter-spacing:-.005em;color:#fff;text-align:center;text-wrap:balance;text-shadow:0 0 48px rgb(20 8 0/.7),0 2px 18px rgb(20 8 0/.6),0 1px 2px rgb(0 0 0/.5);opacity:0;pointer-events:none}
 .cine-dim{position:absolute;inset:0;background:linear-gradient(rgb(11 13 18/var(--dim,.82)) 44%,var(--ground) 94%);opacity:0;pointer-events:none}
-.cine-tag{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(100% - 2 * var(--gut),1160px);margin:0;font:400 clamp(40px,5.8vw,92px)/1.04 var(--display);letter-spacing:-.015em;text-align:center;text-wrap:balance;opacity:0}
+/* no pointer: while it is still unlit it lies over the middle of the stage, where the hero's buttons are on phones */
+.cine-tag{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(100% - 2 * var(--gut),1160px);margin:0;text-align:center;opacity:0;pointer-events:none}
+/* one short line in display type; the rest of the sentence is set small under it, so the block reads as a headline
+   and a line of support, not a paragraph of headlines */
+.tag-lead,.tag-rest{display:block;text-wrap:balance}
+.tag-lead{font:400 clamp(40px,5.6vw,88px)/1.02 var(--display);letter-spacing:-.015em}
+.tag-rest{max-width:34em;margin:clamp(16px,1.8vw,28px) auto 0;font-size:clamp(17px,1.5vw,22px);line-height:1.5}
 .tw{color:rgb(238 241 246/.3);transition:color .5s var(--ease-out)}
 .tw.on{color:var(--ink)}
-.cine.is-still>.cine-tag{position:static;translate:none;margin:0 auto;padding:var(--padt) 0 var(--padb);opacity:1}
+.tag-rest .tw.on{color:var(--ink-2)}
+.cine.is-still>.cine-tag{position:static;translate:none;margin:0 auto;padding:var(--padt) 0 var(--padb);opacity:1;pointer-events:auto}
 /* the floating F stays out of the film */
 .page-helper{transition:opacity .4s var(--ease-out),visibility .4s}
 .in-cine .page-helper,.helper-off .page-helper{opacity:0;visibility:hidden}

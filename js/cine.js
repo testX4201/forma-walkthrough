@@ -88,15 +88,19 @@ function nearest(i) {
 /* ---------- the tagline, split into words ---------- */
 const tagWords = [];
 if (tag) {
-  const words = tag.textContent.trim().split(/[ \n\t]+/);   // no-break spaces stay inside a word
-  tag.setAttribute('aria-label', tag.textContent.trim());
-  tag.textContent = '';
-  words.forEach((w, i) => {
-    const span = document.createElement('span');
-    span.className = 'tw'; span.textContent = w; span.setAttribute('aria-hidden', 'true');
-    tag.append(span, i < words.length - 1 ? ' ' : '');
-    tagWords.push(span);
-  });
+  // the sentence is read once, whole; the words that light up are for the eye only
+  const whole = Object.assign(document.createElement('span'), { className: 'sr-only', textContent: tag.textContent.trim().replace(/[ \n\t]+/g, ' ') });
+  for (const part of tag.querySelectorAll('.tag-lead, .tag-rest')) {
+    const words = part.textContent.trim().split(/[ \n\t]+/);   // no-break spaces stay inside a word
+    part.textContent = '';
+    part.setAttribute('aria-hidden', 'true');
+    words.forEach((w, i) => {
+      const span = Object.assign(document.createElement('span'), { className: 'tw', textContent: w });
+      part.append(span, i < words.length - 1 ? ' ' : '');
+      tagWords.push(span);
+    });
+  }
+  tag.prepend(whole);
 }
 
 /* ---------- geometry ---------- */
